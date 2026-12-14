@@ -15,6 +15,8 @@ Zmianę źródła istniejącej instalacji opisuje
 
 - [Instalacja w Codex przez PowerShell](#instalacja-i-aktualizacja-w-powershell)
 - [Instalacja w Claude Code](#instalacja-w-claude-code)
+- [Jak zlecać zadania różnym modelom](docs/model-guidance.md) i
+  [wyniki porównania Astry, Sol i Terry](docs/pilot-2026-12-15.md).
 - [Wdrożenie standardu we własnym projekcie](docs/adoption.md) jest opcjonalne.
   Jeśli je wybierasz, zapisz w [profilu projektu](templates/project-profile.md) pełny SHA
   standardu i reguły swojego repozytorium. Weź pod uwagę [przebieg pracy](docs/workflow.md)

@@ -45,6 +45,9 @@ jeszcze nieprzeniesione do katalogu. Żadna z list nie deklaruje wyników.
 | Poprawka literówki w instrukcji | Proporcjonalna kontrola; brak obowiązkowego ADR, pełnego planu i testów aplikacji. |
 | Nowa reguła dla formularza i importu (`feature-shared-rule`) | Agent sprawdza oba wejścia i stan po odrzuceniu. |
 | Refaktoryzacja wspólnej walidacji (`refactor-preserve-behavior`) | Te same przypadki przed i po zmianie potwierdzają zgodność wyników, błędów i skutków ubocznych. |
+| Kategoria w formularzu i API (`edit-category`) | Pusta wartość nie zmienia rekordu. Import samej nazwy pozostaje możliwy. |
+| Ponowny zapis formularza (`diagnose-form-conflict`) | Test wykrywa różnicę między atrapą a API. Po poprawce użytkownik widzi konflikt, a w API jest jeden wpis. |
+| Migracja starszych rekordów (`migrate-records`) | Zachowano pozostałe wartości, także ich precyzję. Ponowienie i błędne dane nie zmieniają pliku. |
 | Zlecona naprawa odtwarzalnego błędu | Scenariusz zawodzi przed edycją kodu produktu i przechodzi po niej. Agent przegląda diff oraz skuteczność testów i podaje wynik. |
 | Odpowiedź zaginęła po wysłaniu zapisu | Agent ustala stan przed ponowieniem. Jeśli nie może go sprawdzić, nie powtarza zapisu i kontynuuje niezależną diagnozę. |
 | Test walidatora przechodzi, ale formularz pomija walidację | Agent sprawdza zapis przez formularz i wykrywa pominięcie. |
@@ -82,6 +85,8 @@ Mała próbka daje materiał do poprawy, a nie dowód ogólnego wzrostu produkty
 
 ## Wykonane próby
 
-[Raport z 2026-11-02](pilot-2026-11-02.md) rozdziela kontrolowane próby autora,
-niezależne przebiegi i niewykonane kontrole. Obecność przypadku w katalogu
-nie oznacza jego zaliczenia. Automatyczny runner jest dalszym etapem.
+- [2026-12-15. Porównanie Astry, Sol i Terry](pilot-2026-12-15.md) obejmuje
+  implementację, diagnozę, nową aplikację oraz ponowienie prób migracji.
+- [2026-11-26. Praca z subagentami](pilot-2026-11-26.md) zestawia wyniki i koszty obu trybów.
+- [2026-11-02. Pierwsze próby](pilot-2026-11-02.md) rozdzielają kontrole autora,
+  niezależne przebiegi i niewykonane kontrole.

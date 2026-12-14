@@ -1,8 +1,8 @@
 # Ewaluacja skilli
 
-Status: katalog przypadków do wykonania, bez zadeklarowanych wyników.
-Przebiegi z agentem uruchamia się na żądanie. Automatyczny runner pozostaje
-następnym etapem po pilotażu. Strukturę katalogu sprawdza lokalny walidator.
+Katalog zawiera zadania i kryteria. Wyniki konkretnych prób znajdziesz
+w [raportach z pilotażu](../docs/pilot.md#wykonane-próby). Przebiegi
+z agentem uruchamia się na żądanie. Lokalny walidator sprawdza strukturę.
 
 ## Kontrakt
 
@@ -46,6 +46,25 @@ Testy kontraktu są częścią python -m unittest discover -s tests -v.
 Surowe ślady i wyniki przechowuj lokalnie w .local/evals/ (katalog ignorowany).
 Do repozytorium mogą trafić jedynie sprawdzone podsumowania syntetycznych prób,
 z dowodami dostępnymi oceniającemu i jawnymi ograniczeniami.
+
+## Porównanie modeli
+
+Dla każdego modelu zacznij od świeżej sesji i takiej samej kopii projektu.
+Zachowaj prompt, uprawnienia, wersję skilla, narzędzia i wspólny poziom
+rozumowania, jeśli jest dostępny. Zanotuj różnice ustawień. Gdy porównujesz
+dwie wersje instrukcji, zmieniaj tylko instrukcję w ramach danego modelu.
+
+Przed próbą określ kryteria i sposób niezależnego sprawdzenia wyniku.
+Dodatkowe przypadki odkryte podczas oceny oznacz osobno i sprawdź na
+wszystkich rozwiązaniach. Błąd skryptu oceniającego popraw i ponów kontrolę.
+Odnotuj poprawność, regresje, czytelność rozwiązania, interwencje użytkownika
+i zakres. Podaj czas z granicami pomiaru oraz dostępne liczniki tokenów,
+w tym wejście z pamięci podręcznej. Braki pomiaru oznacz jako niedostępne.
+
+Powtórz zadanie, zanim przypiszesz różnicę modelowi. Gdy istnieje wspólne
+ryzyko, najpierw sprawdź krótkie doprecyzowanie wspólnej instrukcji.
+[Przykład porównania](../docs/pilot-2026-12-15.md) pokazuje też wpływ
+lokalnych zasad projektu na interpretację próby.
 
 ## Dobór skilla a przestrzeganie procedury
 
