@@ -20,7 +20,8 @@ Sama prośba o analizę adaptacji oznacza pracę bez edycji.
    dane i migracje, Git/PR/review, merge, publikacja oraz właściciele zgód.
    Wskaż granice modułów, miejsce reguł i przykład istniejącej funkcji
    wraz z testami, jeśli pomagają w pracy. Wskaż źródła i odróżnij obecne
-   rozwiązania od zalecanych wzorców.
+   rozwiązania od zalecanych wzorców. Uwzględnij sposób doboru zależności,
+   pierwszy scenariusz po starcie i wymagania odbioru UI, jeśli dotyczą projektu.
    Rozpoznaj istniejące progi jakości i wyjątki z ich uzasadnieniem;
    nie ustanawiaj uniwersalnych progów pokrycia lub wydajności.
    Braki oznacz jako otwarte; nie wymyślaj komend ani uprawnień.

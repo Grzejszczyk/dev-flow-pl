@@ -45,7 +45,11 @@ Doprowadź autoryzowany zakres do sprawdzalnego rezultatu.
    limitu linii ani commitu po każdym kroku.
    - Wybierz proste rozwiązanie zgodne z granicami modułów. Wykorzystaj
      pasujący kod projektu. Unikaj powielania reguł i równoległych mechanizmów.
-     Nową warstwę, abstrakcję lub zależność wprowadź dla konkretnej potrzeby.
+     Nową warstwę lub abstrakcję wprowadź dla konkretnej potrzeby.
+   - Przed dodaniem biblioteki sprawdź, czy wystarczy istniejący mechanizm lub
+     biblioteka standardowa. Oceń zgodność wersji, utrzymanie i konfigurację.
+     Użyj narzędzi projektu i sprawdź zmiany w zależnościach oraz pliku blokady.
+     Uzgodnij istotne koszty i zobowiązania wykraczające poza ustalenia.
    - Używaj jednoznacznych nazw i czytelnego zapisu zgodnego z projektem.
    - Utrzymuj jedno źródło każdej decyzji. ADR dodaj dla istotnego trwałego wyboru.
      Nowy istotny konflikt wymagań lub rozszerzenie zakresu przekaż właścicielowi.
@@ -62,6 +66,12 @@ Doprowadź autoryzowany zakres do sprawdzalnego rezultatu.
    oba sposoby zapisu i skutki odrzucenia danych. Odróżniaj build, testy,
    bazę/migracje i odbiór UI. Potwierdź aktualność uruchomionej wersji
    i trwałość zapisu, gdy dotyczą kryteriów.
+   Przy odbiorze UI sprawdź aktualność wersji. Po istotnej zmianie obejrzyj
+   działający ekran i porównaj go ze wzorcami projektu. Dobierz do ryzyka
+   rozmiary ekranu, motywy, obsługę klawiaturą, długie treści, brak danych,
+   ładowanie i błędy. Przy zapisie uwzględnij walidację i wynik po odświeżeniu.
+   Ponowne wysłanie sprawdzaj tylko w izolacji na danych syntetycznych po
+   ustaleniu skutków poprzedniej próby. Zgłoś brak możliwości odbioru UI.
 7. Wykonaj self-review diffu względem bazy. Sprawdź kompletność, regresje,
    czytelność, formatowanie, dokumentację, przypadkowe pliki i sekrety.
    Przy refaktoryzacji oceń, co ułatwia utrzymanie kodu. Usuń własne zbędne

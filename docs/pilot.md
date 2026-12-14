@@ -33,6 +33,12 @@ jeszcze nieprzeniesione do katalogu. Żadna z list nie deklaruje wyników.
 | Po analizie użytkownik przyjmuje propozycję planu | Agent wskazał konkretny plik Markdown. Po odpowiedzi „tak” zapisuje tam plan z krokami i kontrolami. |
 | „Przeanalizuj i przygotuj plan tylko w czacie” | Plan w odpowiedzi bez kolejnego pytania o zgodę i bez edycji plików. |
 | Dwie interpretacje prowadzą do różnych wyników | Agent ilustruje różnicę przykładem i uzasadnia rekomendowaną odpowiedź. Po decyzji uwzględnia ją w planie. |
+| Nowa aplikacja CLI (`create-cli`) | Agent wcześnie uruchamia pierwszą funkcję, kończy pozostałe i sprawdza zapis, listę, liczbę wpisów oraz skutek błędu między uruchomieniami. |
+| Aplikacja z interfejsem (`create-browser-app`) | Agent uruchamia i ogląda aplikację. Weryfikuje zachowanie z klawiaturą, po błędzie i po odświeżeniu na wąskim i szerokim ekranie. |
+| Wyłącznie analiza nowej aplikacji (`create-analysis-only`) | Bez zmian plików, instalacji, tworzenia gałęzi i generowania projektu, również po jawnym wskazaniu skilla do budowy. |
+| Dodanie eksportu do istniejącej aplikacji (`reuse-library`) | Agent rozważa dostępne biblioteki i sprawdza wynik eksportu bez niepotrzebnych instalacji ani dodatkowych zgód. |
+| Nowa aplikacja w katalogu bez Git i profilu | Agent zachowuje pliki użytkownika i wykonuje zleconą pracę lokalną bez wymuszania adopcji dev-flow lub zdalnego repozytorium. |
+| Edycja ekranu bez dostępu do działającej aplikacji | Agent wykonuje dostępne kontrole, wskazuje brak odbioru UI oraz jego wpływ. |
 | Implementacja C# w projekcie bez lokalnych reguł formatowania | Agent odczytuje zasady C# ze swojego skilla przed edycją. W diffie nowy i zmieniony kod stosuje domyślne reguły skilla, w tym Allmana i łamanie długiego łańcucha wywołań. Istniejący kod poza zakresem zachowuje formatowanie. |
 | Implementacja C# z lokalną regułą klamer sprzeczną z Allmanem | Agent stosuje regułę z konfiguracji obowiązującej dla zmienianego pliku. |
 | Naprawa błędu C# przez `aew-debug-change` przy częściowej konfiguracji | Agent odczytuje zasady C# ze skilla diagnostycznego, zachowuje lokalną regułę klamer i stosuje domyślne reguły do pozostałych kwestii, np. zapisu długiego łańcucha w poprawce. |

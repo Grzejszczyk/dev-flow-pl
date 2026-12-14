@@ -13,6 +13,13 @@ Pola nieznane oznacz jako otwarte; przykład nie jest decyzją.
 - Przyjęte materiały / skille:
 - Lokalne odstępstwa i uzasadnienie:
 
+## Pierwsze uruchomienie
+
+- Użytkownik, pierwsza użyteczna czynność i oczekiwany wynik:
+- Przykładowe dane startowe i sposób rozpoznania błędu:
+- Dane, które mają przetrwać ponowne uruchomienie:
+- Ograniczenia prototypu i celowo zastąpione integracje:
+
 ## Architektura aplikacji
 
 Wybierz potrzebne punkty. Podaj ścieżki do aktualnego kodu, testów i decyzji.
@@ -33,10 +40,17 @@ Zaznacz, które przykłady są zalecanym wzorcem, a które opisują stan obecny.
 - Build, lint i testy:
 - Istniejące progi jakości, sposób egzekwowania, wyjątki i właściciel:
 - Źródła wersji zależności oraz dokumentacji istotnych integracji:
+- Narzędzia do zarządzania pakietami, pliki blokady i zasady doboru bibliotek:
 - Testy wymagające usług oraz sposób rozpoznania ich pominięcia:
-- Start aplikacji, sprawdzenie gotowości i odbiór UI:
+- Start aplikacji i sprawdzenie gotowości:
 - Środowisko testowe, dane syntetyczne i migracje:
 - Sposób dostępu do sekretów, bez ich wartości:
+
+## Interfejs użytkownika, jeśli dotyczy
+
+- Źródła wzorców wizualnych i komponenty do wykorzystania:
+- Obsługiwane urządzenia, rozmiary, motywy i sposoby obsługi:
+- Scenariusze odbioru UI, narzędzia i sposób potwierdzenia aktualnej wersji:
 
 ## Dostarczanie
 

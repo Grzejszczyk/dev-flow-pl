@@ -7,7 +7,8 @@
     ],
     "negative": [
       "Wyjaśnij funkcję accepts.",
-      "Zrób review konkretnego diffu."
+      "Zrób review konkretnego diffu.",
+      "Zbuduj nową aplikację od podstaw bez konfigurowania dev-flow."
     ]
   },
   "cases": [

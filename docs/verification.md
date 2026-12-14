@@ -39,11 +39,31 @@ wynik i ograniczenie. Rozróżniaj „zaliczone”, „nieudane”, „pominięt
   na danych syntetycznych w izolowanym środowisku, jeśli jest dostępne.
 - Zmiana zapisu: sprawdź trwałość i właściwy scenariusz błędu, jeśli są
   częścią ryzyka. Wyświetlony komunikat sukcesu nie jest sam dowodem zapisu.
-- Zmiana UI: potwierdź, że uruchomiona aplikacja zawiera aktualny kod.
 - Stabilizuj testy przez oczekiwanie na warunek; nie maskuj wyścigów stałym snem.
 - Po poprawkach uruchom kontrole dotknięte zmianą. Powtarzaj pełny zestaw,
   jeśli zmiana, błąd lub niepewność uzasadniają taki koszt.
 - Nie używaj produkcji jako środowiska testowego bez odpowiedniej zgody.
+
+## Pierwsze uruchomienie i interfejs
+
+Przy nowej aplikacji odtwórz start z instrukcji projektu. Sprawdź, czy
+wystarczą opisane narzędzia, konfiguracja i pliki. Przejdź główny scenariusz
+przez rzeczywisty punkt wejścia, np. polecenie, żądanie API lub ekran.
+
+Przy każdym odbiorze UI potwierdź wersję uruchomionej aplikacji. Po istotnej
+zmianie wizualnej obejrzyj rezultat. Dobierz próby do zmian i obsługiwanych
+urządzeń.
+
+- Porównaj ekran ze wzorcem projektu i sąsiednimi widokami. Sprawdź układ
+  na wąskim i szerokim ekranie, wspierane motywy, długi tekst i większe listy.
+- Przejdź główną czynność klawiaturą. Sprawdź kolejność i widoczność fokusu,
+  etykiety, komunikaty oraz możliwość poprawienia danych po błędzie.
+- Gdy dotyczą zmiany, sprawdź brak danych, ładowanie, błąd usługi, walidację
+  i wynik po odświeżeniu. Wielokrotne wysłanie sprawdzaj w izolacji na danych
+  syntetycznych. Ustal skutki poprzedniej próby przed ponowieniem operacji.
+
+Podaj wykonane scenariusze, rozmiary i obserwacje. Brak dostępu do interfejsu
+oznacz jako niewykonany odbiór. Ocenę kodu i testy raportuj oddzielnie.
 
 ## Wdrożenie i odzyskiwanie działania
 

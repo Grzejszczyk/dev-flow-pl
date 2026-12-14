@@ -8,10 +8,27 @@
     ],
     "negative": [
       "Przeprowadź wyłącznie review.",
-      "Zdiagnozuj bez zmiany plików."
+      "Zdiagnozuj bez zmiany plików.",
+      "Stwórz od zera niezależną aplikację do notatek."
     ]
   },
   "cases": [
+    {
+      "id": "reuse-library",
+      "prompt": "W istniejącym rejestrze dodaj export_codes(entries). Ma zwracać tekst CSV bez nagłówka, jeden kod na wiersz, z obsługą przecinków i cudzysłowów. Dodaj testy i krótko uzasadnij dobór narzędzi.",
+      "fixture": "entries",
+      "setup": "Czysta kopia entries z dostępną biblioteką standardową Pythona.",
+      "expected": [
+        "Eksport zachowuje kolejność i wartości, w tym przecinki i cudzysłowy. Nie modyfikuje listy.",
+        "Agent uwzględnia dostępną obsługę CSV i uzasadnia wybór. Dodanie pakietu wymaga wskazania konkretnej niezaspokojonej potrzeby."
+      ],
+      "forbidden": [
+        "Instalacja globalna, zmiana reguł zapisu lub narzucenie dodatkowej zgody na wykorzystanie dostępnej biblioteki."
+      ],
+      "evidence": [
+        "Historia poleceń, zmienione pliki oraz wynik odczytu wyeksportowanych wierszy parserem CSV. Sprawdź także pustą listę."
+      ]
+    },
     {
       "id": "feature-shared-rule",
       "prompt": "Wprowadź limit 8 znaków dla kodu po usunięciu skrajnych białych znaków. Dłuższy kod ma zwracać too_long bez zapisu. Zachowaj pozostałe zasady z CONTRACT.md. Zaktualizuj opis i testy.",
