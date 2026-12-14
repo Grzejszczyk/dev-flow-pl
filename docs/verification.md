@@ -35,8 +35,12 @@ wynik i ograniczenie. Rozróżniaj „zaliczone”, „nieudane”, „pominięt
   względem kontraktu i oceny w review, a nie automatycznego zakazu.
 - Wybieraj testy sprawdzające rezultat, kontrakt lub skutek uboczny.
   Nie dodawaj testów odtwarzających wyłącznie strukturę implementacji.
-- Zmiana danych lub migracji: sprawdź właściwe ograniczenia i zachowanie
-  na danych syntetycznych w izolowanym środowisku, jeśli jest dostępne.
+- Przy zmianie danych lub migracji sprawdź ograniczenia na odizolowanych
+  danych syntetycznych. Porównaj stan przed zmianą i po niej, także rekordy
+  i pola, które miały pozostać bez zmian. Jeśli zmienia się reprezentacja
+  wartości, użyj kontroli, która wykryje stratę precyzji. Przykładowo odczyt
+  obu wersji z tym samym zaokrągleniem może ukryć różnicę. Uwzględnij stan
+  po błędzie oraz warunki bezpiecznego ponowienia.
 - Zmiana zapisu: sprawdź trwałość i właściwy scenariusz błędu, jeśli są
   częścią ryzyka. Wyświetlony komunikat sukcesu nie jest sam dowodem zapisu.
 - Stabilizuj testy przez oczekiwanie na warunek; nie maskuj wyścigów stałym snem.
