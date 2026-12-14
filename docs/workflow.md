@@ -49,6 +49,22 @@ Nie wymagaj osobnej odpowiedzi „rozumiemy się”, jeśli polecenie i wcześni
 ustalenia już jednoznacznie określają rezultat oraz zgodę na wykonanie.
 Nowy zakres, sprzeczne wymagania albo istotny wybór produktowy wracają do właściciela.
 
+## Nowa aplikacja
+
+Ustal odbiorcę, pierwszą użyteczną czynność, wymagania dotyczące danych
+i granice zlecenia. Dobierz technologie i strukturę do potrzeb użytkownika.
+Uruchom wcześnie jedną kompletną funkcję, następnie zrealizuj pozostały
+uzgodniony zakres. Sprawdź instrukcję lokalnego startu i wynik widoczny
+dla użytkownika. Przy zleceniu samego prototypu opisz jego ograniczenia.
+
+## Dobór zależności
+
+Zanim dodasz pakiet, sprawdź dostępne mechanizmy projektu i biblioteki
+standardowej. Uwzględnij zgodność z używanymi wersjami, konfigurację i koszt
+utrzymania. Zachowaj konwencje zarządzania zależnościami. Rozstrzygnięcia
+właściciela wymaga nowy istotny koszt lub trwałe zobowiązanie wykraczające
+poza ustalenia. Rutynowe kroki objęte zgodą wykonaj samodzielnie.
+
 ## Praca z istniejącym kodem
 
 Sprawdź, jak projekt realizuje podobną funkcję i gdzie definiuje jej reguły.

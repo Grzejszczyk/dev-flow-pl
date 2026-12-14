@@ -66,6 +66,8 @@ Wersję pakietu odczytuj z plugin.json, a dokładne źródło z przypiętego SHA
 
 ## Nowy projekt
 
-Użyj profilu i szablonów, wybierając tylko potrzebne materiały.
+Do budowy aplikacji od podstaw służy [aew-create-application](../skills/aew-create-application/SKILL.md).
+Zastosowanie dev-flow w projekcie to osobne zadanie. Gdy je zlecono, użyj
+profilu i szablonów, wybierając tylko potrzebne materiały.
 Nie kopiuj stosu technologicznego, danych i zasobów projektu wzorcowego.
 Ten zestaw nie jest jeszcze skonfigurowanym GitHub Template Repository.

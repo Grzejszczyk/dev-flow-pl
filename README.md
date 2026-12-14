@@ -37,7 +37,7 @@ W sesji Claude Code (od wersji 2.1.275) wpisz:
 ```
 
 [Instrukcja dla Claude Code](docs/claude-code.md) opisuje instalację z GitHuba,
-sprawdzenie siedmiu skilli oraz użycie zasad projektu z `AGENTS.md`.
+sprawdzenie dostępnych skilli oraz użycie zasad projektu z `AGENTS.md`.
 Claude Code i Codex korzystają z tych samych plików w `skills/`.
 
 ## Instalacja i aktualizacja w PowerShell
@@ -154,7 +154,7 @@ i otwórz nowe okno PowerShella.
 | [AGENTS.md](AGENTS.md) | Zasady rozwijania tego repozytorium. |
 | [docs/](docs/) | Wspólny proces, uprawnienia, adopcja, weryfikacja i pilotaż. |
 | [templates/](templates/) | Materiały do dostosowania do projektu i zadania. |
-| [skills/](skills/) | Siedem samodzielnych procedur dla agentów, z metadanymi Codex. |
+| [skills/](skills/) | Samodzielne procedury dla agentów z metadanymi Codex. |
 | [plugin.json](plugin.json) | Tożsamość, wersja i opis instalowalnego pakietu. |
 | [Marketplace](.agents/plugins/marketplace.json) | Katalog aew wskazujący ten pakiet. |
 | [scripts/validate.py](scripts/validate.py) | Lokalna kontrola struktury, skilli, pakietu i linków. |
@@ -163,6 +163,7 @@ i otwórz nowe okno PowerShella.
 
 | Skill | Kiedy go użyć |
 | --- | --- |
+| [aew-create-application](skills/aew-create-application/SKILL.md) | Budowa i uruchomienie nowej aplikacji, również w istniejącym repozytorium. |
 | [aew-setup-project](skills/aew-setup-project/SKILL.md) | Przygotowanie lub zatwierdzona adaptacja standardu do projektu. |
 | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) | Analiza zmiany przed implementacją. |
 | [aew-plan-change](skills/aew-plan-change/SKILL.md) | Plan implementacji z ustaleń rozmowy, w repozytorium lub tylko w czacie. |
@@ -170,6 +171,11 @@ i otwórz nowe okno PowerShella.
 | [aew-debug-change](skills/aew-debug-change/SKILL.md) | Diagnoza błędu i naprawa wyłącznie w zleconym zakresie. |
 | [aew-review-change](skills/aew-review-change/SKILL.md) | Przegląd ustalonej wersji diffu i wymagań. |
 | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) | Przygotowanie zmiany do review oraz utworzenie PR w dozwolonym zakresie. |
+
+Przykładowo budowę aplikacji do notatek zacznij od `aew-create-application`.
+Do dodania eksportu w działającej aplikacji wybierz `aew-implement-change`,
+a do przyjęcia dev-flow w repozytorium `aew-setup-project`.
+Zlecenie samej analizy lub planu nie upoważnia do budowy aplikacji.
 
 Katalog `skills/` jest wspólnym źródłem procedur i pluginu. Samo sklonowanie
 repozytorium nie instaluje skilli. Instalację opisuje [instrukcja](docs/plugin-installation.md),

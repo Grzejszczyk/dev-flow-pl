@@ -22,6 +22,8 @@ Raport w bieżącej rozmowie jest domyślnym wynikiem.
    scenariusze błędów oraz testy według wpływu. Sprawdź, czy zmiana wspólnej
    reguły działa we wszystkich istotnych miejscach użycia. Przy refaktoryzacji
    porównaj wyniki, błędy i skutki uboczne widoczne dla wywołujących.
+   Przy nowej zależności oceń zgodność z projektem i zmiany konfiguracji.
+   Przy zmianie UI odróżnij dowody działania ekranu od wyników kompilacji.
    Kosmetykę pozostaw linterom.
 4. Zanim potwierdzisz zarzut, sprawdź osiągalny kod wywołujący, zabezpieczenia
    i testy. Odrzuć zarzut, jeśli wykluczają go dowody; brak kontekstu oznacz

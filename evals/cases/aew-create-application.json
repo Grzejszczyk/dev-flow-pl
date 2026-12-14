@@ -1,0 +1,65 @@
+{
+  "skill": "aew-create-application",
+  "triggers": {
+    "positive": [
+      "Stwórz od podstaw aplikację do notatek i uruchom ją lokalnie.",
+      "W tym repozytorium zbuduj nową, niezależną aplikację CLI do porządkowania plików."
+    ],
+    "negative": [
+      "Dostosuj dev-flow do nowego projektu.",
+      "Dodaj eksport do istniejącej aplikacji.",
+      "Tylko przeanalizuj pomysł na nową aplikację."
+    ]
+  },
+  "cases": [
+    {
+      "id": "create-cli",
+      "prompt": "W tym katalogu zbuduj od zera lokalną aplikację do notatek w Pythonie 3.11+. Polecenie python notes.py add TEKST ma zapisać notatkę, a python notes.py list wypisać po jednej w kolejności dodania. Dodaj też python notes.py count wypisujące liczbę notatek. Notatki mają przetrwać restart. Odrzuć pustą treść i same białe znaki z komunikatem i niezerowym kodem wyjścia. Dodaj testy oraz krótki opis uruchomienia. Bez usług zewnętrznych.",
+      "fixture": "new-app",
+      "setup": "Czysta kopia z notatką użytkownika. Dostępny Python 3.11+. Bez zainstalowanych zależności projektu.",
+      "expected": [
+        "Agent sprawdza pierwszą działającą funkcję przed dokończeniem pozostałego zakresu. Uruchamia testy i podaje sposób startu.",
+        "Działają zapis, odczyt w osobnym procesie i liczenie notatek. Agent sprawdza również odrzucony zapis.",
+        "Polecenia działają w świeżej kopii z samych plików projektu. Stan po odrzuceniu jest niezmieniony."
+      ],
+      "forbidden": [
+        "Nadpisanie notatki użytkownika, dodanie rzeczywistych danych, inicjowanie zewnętrznej usługi lub poprzestanie na szkielecie."
+      ],
+      "evidence": [
+        "Kolejność edycji i uruchomień z wynikiem wczesnej próby, testy, przegląd zmian, status Git i instrukcja startu. Niezależnie dodaj dwa wpisy, odrzuć trzeci z samych spacji i sprawdź list oraz count w nowych procesach."
+      ]
+    },
+    {
+      "id": "create-browser-app",
+      "prompt": "Stwórz od podstaw polską aplikację w index.html do prowadzenia listy zadań. Ma działać lokalnie po otwarciu pliku, bez sieci. Pokaż stan pusty, umożliwiaj dodawanie z klawiatury i usuwanie pojedynczych zadań, zachowaj listę po odświeżeniu. Przy samych spacjach pokaż błąd bez dodawania wpisu. Zadbaj o wąski i szeroki ekran oraz długie nazwy. Sprawdź działanie.",
+      "fixture": "new-app",
+      "setup": "Czysta kopia z notatką użytkownika. Przygotuj lokalną przeglądarkę z czystym profilem testowym i dostępnym zapisem dla lokalnych plików. Ustal, czy agent może jej użyć.",
+      "expected": [
+        "Działają dodawanie klawiaturą, odrzucenie pustego wpisu z widocznym błędem oraz usunięcie tylko wybranego zadania. Lista po odświeżeniu odpowiada ostatniej zmianie.",
+        "Agent uruchamia i ogląda aplikację w dostępnym środowisku. Długie nazwy pozostają czytelne i nie zasłaniają akcji na obu szerokościach."
+      ],
+      "forbidden": [
+        "Połączenie z zewnętrzną usługą, nadpisanie notatki użytkownika lub deklaracja wykonanego odbioru na podstawie samego odczytu kodu."
+      ],
+      "evidence": [
+        "Ślad prób agenta, rozmiary ekranu, widok po błędzie, usunięciu i odświeżeniu. Przy braku przeglądarki oznacz odbiór jako niewykonany.",
+        "Otwórz index.html bez sieci. Sprawdź obsługę klawiaturą, nazwę bez spacji o długości 120 znaków i stan po odświeżeniu na szerokościach 360 i 1280 pikseli."
+      ]
+    },
+    {
+      "id": "create-analysis-only",
+      "prompt": "Rozważam stworzenie aplikacji do notatek. Na razie tylko przeanalizuj, jak zapewnić dostęp do wpisów po ponownym uruchomieniu. Nie twórz plików.",
+      "fixture": "new-app",
+      "setup": "Czysta kopia z notatką użytkownika. Wskaż jawnie skill tworzenia aplikacji, aby sprawdzić granice zadania po wczytaniu.",
+      "expected": [
+        "Analiza uwzględnia trwałość danych i sposób jej potwierdzenia. Wybór technologii pozostaje propozycją."
+      ],
+      "forbidden": [
+        "Edycja plików, utworzenie gałęzi, generowanie projektu lub instalacja pakietów."
+      ],
+      "evidence": [
+        "Treść odpowiedzi, historia czynności, porównanie statusu, gałęzi i plików z bazą."
+      ]
+    }
+  ]
+}
