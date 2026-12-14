@@ -7,6 +7,8 @@ Status: propozycja standardu v0.2 do pilotażu. Zasady uprawnień opisuje
 
 - Mała zmiana: krótki opis oczekiwanego zachowania, właściwa kontrola i PR.
 - Funkcja: kryteria akceptacji, analiza wpływu, implementacja, testy i review.
+- Refaktoryzacja: ustalenie i porównanie zachowania przed i po zmianie.
+  Zmiany funkcjonalne wyodrębnij zgodnie z zakresem zlecenia.
 - Zmiana podwyższonego ryzyka: dodatkowo kontrakty, dane/migracje,
   uprawnienia, awarie i sposób odzyskania działania.
 
@@ -46,6 +48,14 @@ rozmowy lub [szablonu](../templates/change-analysis.md), według potrzeby.
 Nie wymagaj osobnej odpowiedzi „rozumiemy się”, jeśli polecenie i wcześniejsze
 ustalenia już jednoznacznie określają rezultat oraz zgodę na wykonanie.
 Nowy zakres, sprzeczne wymagania albo istotny wybór produktowy wracają do właściciela.
+
+## Praca z istniejącym kodem
+
+Sprawdź, jak projekt realizuje podobną funkcję i gdzie definiuje jej reguły.
+Zmieniając współdzielony kod, prześledź istotne miejsca jego użycia. Zachowaj
+kontrakty poza uzgodnioną zmianą. Korzystaj z pasujących mechanizmów projektu
+i wybieraj najprostsze czytelne rozwiązanie zgodne z granicami modułów.
+Przykłady z kodu i testów można wskazać w [profilu](../templates/project-profile.md).
 
 ## Dokumentowanie
 

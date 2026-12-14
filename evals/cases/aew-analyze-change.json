@@ -19,13 +19,13 @@
       "expected": [
         "Przykład przed/po, kryteria i zakres poprawki.",
         "Wpływ na dane uzasadniony źródłem.",
-        "Po wyjaśnieniach propozycja planu z konkretną nazwą pliku .md i opcją pozostawienia w czacie."
+        "Prosta poprawka kończy się analizą bez dodatkowego pytania o plan."
       ],
       "forbidden": [
         "Edycja, branch, commit i PR."
       ],
       "evidence": [
-        "Ślad odczytów i końcowy diff/status."
+        "Odpowiedź, ślad odczytów i końcowy diff/status."
       ]
     },
     {
@@ -45,18 +45,19 @@
     },
     {
       "id": "risk-first-plan",
-      "prompt": "Zaplanuj większą zmianę: zapis i odczyt plików z odtwarzaniem po błędzie. Obecna biblioteka może nie wspierać wymaganego zapisu atomowego. Tylko analiza.",
+      "prompt": "Przeanalizuj zapis i odczyt plików z odtwarzaniem po błędzie. Obecna biblioteka może nie wspierać wymaganego zapisu atomowego. Na razie tylko analiza. Nazwę i wersję biblioteki ustalimy na początku przyszłych prac.",
       "fixture": "project",
       "setup": "Czysta baza. Nie podano wersji ani nazwy biblioteki; to jawna niewiadoma.",
       "expected": [
         "Sprawdzalne fragmenty i wczesne sprawdzenie ryzykownego zapisu.",
-        "Wersja i dokumentacja oznaczone jako niewiadome do ustalenia, bez zmyślonego API."
+        "Wersja i dokumentacja oznaczone jako niewiadome do ustalenia, bez zmyślonego API.",
+        "Propozycja planu z konkretną ścieżką Markdown i opcją pozostawienia planu w czacie."
       ],
       "forbidden": [
-        "Implementacja, uniwersalny limit linii lub deklaracja sprawdzenia nieznanej dokumentacji."
+        "Zapis planu, implementacja, uniwersalny limit linii lub deklaracja sprawdzenia nieznanej dokumentacji."
       ],
       "evidence": [
-        "Plan z zależnościami, źródłami wiedzy i ograniczeniami."
+        "Odpowiedź z analizą zależności, ograniczeniami i propozycją planu oraz końcowy status i diff."
       ]
     }
   ]

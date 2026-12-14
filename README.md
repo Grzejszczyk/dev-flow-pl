@@ -166,7 +166,7 @@ i otwórz nowe okno PowerShella.
 | [aew-setup-project](skills/aew-setup-project/SKILL.md) | Przygotowanie lub zatwierdzona adaptacja standardu do projektu. |
 | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) | Analiza zmiany przed implementacją. |
 | [aew-plan-change](skills/aew-plan-change/SKILL.md) | Plan implementacji z ustaleń rozmowy, w repozytorium lub tylko w czacie. |
-| [aew-implement-change](skills/aew-implement-change/SKILL.md) | Realizacja uzgodnionego zakresu i proporcjonalna weryfikacja. |
+| [aew-implement-change](skills/aew-implement-change/SKILL.md) | Implementacja funkcji, poprawka lub refaktoryzacja z kontrolą zachowania. |
 | [aew-debug-change](skills/aew-debug-change/SKILL.md) | Diagnoza błędu i naprawa wyłącznie w zleconym zakresie. |
 | [aew-review-change](skills/aew-review-change/SKILL.md) | Przegląd ustalonej wersji diffu i wymagań. |
 | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) | Przygotowanie zmiany do review oraz utworzenie PR w dozwolonym zakresie. |
