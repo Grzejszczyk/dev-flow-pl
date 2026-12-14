@@ -25,6 +25,11 @@ wynik i ograniczenie. Rozróżniaj „zaliczone”, „nieudane”, „pominięt
 - Zmiana zachowania wymaga właściwego scenariusza regresji. Dla odtwarzalnego
   błędu potwierdź niepowodzenie na wersji z błędem i powodzenie po poprawce.
   Awaria środowiska nie jest dowodem reprodukcji; brak wykonania ujawnij.
+- Gdy kilka ścieżek korzysta z jednej reguły, sprawdź jej działanie przez
+  istotne punkty wejścia, w tym zachowanie po odrzuceniu danych. Upewnij się,
+  że użyte atrapy odpowiadają rzeczywistemu kontraktowi.
+- Przy refaktoryzacji porównaj wyniki, błędy i skutki uboczne dla tych samych
+  przypadków przed zmianą i po niej. Uzupełnij brakujące testy przed zmianą kodu.
 - Nie uzyskuj zielonego wyniku przez osłabienie kontroli. Usunięcie asercji,
   pominięcie testu, wyłączenie reguły lub obniżenie progu wymaga uzasadnienia
   względem kontraktu i oceny w review, a nie automatycznego zakazu.

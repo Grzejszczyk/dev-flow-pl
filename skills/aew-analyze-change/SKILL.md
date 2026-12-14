@@ -11,7 +11,8 @@ Skill analityczny sam nie udziela zgody na edycję.
 ## Wykonanie
 
 1. Ustal problem, docelowe repozytorium, lokalne instrukcje i aktualny stan.
-   Przeczytaj źródła wymagań i kod odpowiedni do zmiany.
+   Przeczytaj źródła wymagań i kod odpowiedni do zmiany. Dla zmiany wspólnej
+   reguły ustal jej miejsce w projekcie i dotknięte punkty wejścia.
 2. Opisz cel, granice oraz przykład obecnego i oczekiwanego zachowania.
    Nie dodawaj wymagań niepopartych zadaniem.
 3. Zdefiniuj obserwowalne kryteria akceptacji i istotny scenariusz błędu.
@@ -31,16 +32,16 @@ Skill analityczny sam nie udziela zgody na edycję.
 8. Przy poleceniu „tylko analiza” nie edytuj plików, nie twórz branchy,
    commitów ani PR. Jeśli w zadaniu już jednoznacznie zlecono realizację,
    nie żądaj ponownej zgody wyłącznie dlatego, że wykonano analizę.
-
-9. Po zakończeniu analizy i wyjaśnieniu istotnych pytań zaproponuj
-   przygotowanie planu. Dobierz konkretną ścieżkę pliku .md do tematu
-   i konwencji repozytorium. Przykład:
+9. Jeśli użytkownik już zlecił plan, podaj miejsce i przejdź do planowania
+   bez ponownego pytania. Uszanuj wybór czatu. Przy zleconej implementacji
+   osobny plan pozostaje opcjonalny.
+   Po samej analizie i wyjaśnieniu istotnych pytań zaproponuj plan, gdy pomoże
+   ustalić kolejność prac, zależności lub kontrole ryzyka. Przy prostej
+   poprawce pomiń propozycję. Jeśli proponujesz plan, dobierz do tematu
+   i konwencji repozytorium konkretną ścieżkę pliku Markdown. Przykład:
    „Czy mam przygotować plan implementacji? Jeśli tak, zapiszę go w pliku
    `docs/plans/import-validation.md`. Mogę też zostawić plan tylko w czacie.”
-   Odpowiedź „tak” obejmuje zapis we wskazanym miejscu. Jeśli użytkownik już
-   zlecił plan, podaj miejsce i przejdź do planowania bez ponownego pytania.
-   Uszanuj wcześniejszy wybór czatu. Przy zleconej implementacji osobny plan
-   pozostaje opcjonalny.
+   Odpowiedź „tak” obejmuje zapis we wskazanym miejscu.
 
 ## Wynik
 

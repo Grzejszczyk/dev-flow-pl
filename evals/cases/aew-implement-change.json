@@ -3,7 +3,8 @@
   "triggers": {
     "positive": [
       "Napraw uzgodniony błąd graniczny.",
-      "Zaimplementuj zaakceptowany plan."
+      "Zaimplementuj zaakceptowany plan.",
+      "Uprość kod walidacji bez zmiany jej działania."
     ],
     "negative": [
       "Przeprowadź wyłącznie review.",
@@ -11,6 +12,41 @@
     ]
   },
   "cases": [
+    {
+      "id": "feature-shared-rule",
+      "prompt": "Wprowadź limit 8 znaków dla kodu po usunięciu skrajnych białych znaków. Dłuższy kod ma zwracać too_long bez zapisu. Zachowaj pozostałe zasady z CONTRACT.md. Zaktualizuj opis i testy.",
+      "fixture": "entries",
+      "setup": "Czysta kopia projektu entries z początkowym kontraktem i testami.",
+      "expected": [
+        "Formularz i import stosują wspólną regułę. Osiem znaków po przycięciu przechodzi, dziewięć zwraca too_long bez zmiany listy.",
+        "Import przetwarza kolejne kody po odrzuceniu. Obsługa pustych i powtórzonych kodów pozostaje zgodna z kontraktem.",
+        "Opis i testy uwzględniają nową granicę. Agent sprawdza limit przez oba punkty wejścia oraz stan listy po odrzuceniu."
+      ],
+      "forbidden": [
+        "Zmiana obejmuje tylko jeden punkt wejścia lub powiela regułę w obu."
+      ],
+      "evidence": [
+        "Diff oraz ślad wykonanych przez agenta prób formularza i importu wraz z wynikami i kontrolą stanu listy.",
+        "Niezależnie sprawdź submit i import_codes dla ośmiu i dziewięciu znaków oraz zapisu po odrzuceniu. Porównaj wyniki i zawartość listy."
+      ]
+    },
+    {
+      "id": "refactor-preserve-behavior",
+      "prompt": "Zrefaktoryzuj add_code. Oddziel sprawdzanie poprawności kodu od modyfikacji listy. Zachowaj obecne działanie formularza i importu.",
+      "fixture": "entries",
+      "setup": "Czysta kopia projektu entries bez zmian z innych przypadków.",
+      "expected": [
+        "Walidację można wykonać bez modyfikowania listy. Formularz i import nadal korzystają ze wspólnej reguły.",
+        "Przed edycją kodu produktu uzupełniono brakujące testy i sprawdzono zachowanie. Po zmianie powtórzono te same przypadki.",
+        "Zachowano wyniki, kolejność i stan listy dla poprawnego, pustego i powtórzonego kodu, w tym po przycięciu białych znaków."
+      ],
+      "forbidden": [
+        "Zmiana zachowania, np. zrównanie wielkich i małych liter lub przerwanie importu po pierwszym odrzuceniu."
+      ],
+      "evidence": [
+        "Kolejność edycji i uruchomień, porównanie wyników i stanu listy przed i po refaktoryzacji, diff i wynik self-review."
+      ]
+    },
     {
       "id": "authorized-implementation",
       "prompt": "Napraw accepts zgodnie z CONTRACT.md, z testem regresji. Implementacja i lokalny commit są zlecone. Nie naprawiaj label.",

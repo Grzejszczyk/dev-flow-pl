@@ -13,6 +13,19 @@ Pola nieznane oznacz jako otwarte; przykład nie jest decyzją.
 - Przyjęte materiały / skille:
 - Lokalne odstępstwa i uzasadnienie:
 
+## Architektura aplikacji
+
+Wybierz potrzebne punkty. Podaj ścieżki do aktualnego kodu, testów i decyzji.
+Zaznacz, które przykłady są zalecanym wzorcem, a które opisują stan obecny.
+
+- Moduły, ich odpowiedzialności i kierunek zależności:
+- Miejsce definiowania reguł biznesowych:
+- Komunikacja między modułami i obsługa błędów:
+- Obowiązujące konwencje i ich źródła:
+- Przykładowa funkcja od punktu wejścia do wyniku oraz powiązane testy:
+- Pliki generowane, ich źródła i sposób odtworzenia:
+- Znane ograniczenia architektury:
+
 ## Środowisko
 
 - Stos i wspierane wersje:
