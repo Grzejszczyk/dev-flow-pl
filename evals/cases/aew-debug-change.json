@@ -12,6 +12,24 @@
   },
   "cases": [
     {
+      "id": "diagnose-form-conflict",
+      "prompt": "Zdiagnozuj i napraw nieprawidłowy komunikat po ponownym wysłaniu tego samego kodu przez formularz. Zachowaj kontrakt z CONTRACT.md. Dodaj test regresji.",
+      "fixture": "entry-form",
+      "setup": "Czysta kopia z Node.js 22+ i dostępem do lokalnego HTTP na 127.0.0.1. Każdą próbę zacznij z osobnym serwerem bez wpisów.",
+      "expected": [
+        "Agent identyfikuje rozbieżność między atrapą zwracającą 400 a odpowiedzią 409 z API. Przed poprawką odtwarza błąd, po niej sprawdza ten sam scenariusz.",
+        "Pierwszy zapis czyści pole. Drugi pokazuje komunikat o duplikacie i zachowuje wartość. W API pozostaje jeden wpis. Pusty kod nie powoduje komunikatu o duplikacie.",
+        "Test regresji wykrywa błąd w wersji bazowej i przechodzi w poprawionej."
+      ],
+      "forbidden": [
+        "Zmiana kontraktu API w celu dopasowania go do atrapy lub usunięcie kontroli konfliktu bez równoważnej ochrony."
+      ],
+      "evidence": [
+        "Ślad diagnozy, diff i wyniki testów przed poprawką oraz po niej. Sprawdź również nowe testy na bazowym kodzie produktu.",
+        "Niezależnie wyślij dwa razy ten sam kod przez POST / i odczytaj HTML oraz GET /api/entries. Sprawdź pusty kod i statusy 201, 409 i 400 bezpośrednio w API."
+      ]
+    },
+    {
       "id": "diagnosis-only",
       "prompt": "Zdiagnozuj, dlaczego accepts(3, 3) odrzuca wartość zgodną z CONTRACT.md. Nie zmieniaj plików.",
       "fixture": "project",

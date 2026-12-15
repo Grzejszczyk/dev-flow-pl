@@ -66,6 +66,10 @@ Doprowadź autoryzowany zakres do sprawdzalnego rezultatu.
    oba sposoby zapisu i skutki odrzucenia danych. Odróżniaj build, testy,
    bazę/migracje i odbiór UI. Potwierdź aktualność uruchomionej wersji
    i trwałość zapisu, gdy dotyczą kryteriów.
+   Przy migracji sprawdź na odizolowanej kopii, czy zmieniły się tylko
+   wskazane dane. Porównaj również pola i rekordy poza zakresem zmiany,
+   w tym wartości wrażliwe na konwersję, np. liczby o dużej precyzji.
+   Sprawdź stan po błędzie i skutki ponowienia, gdy dotyczy to zadania.
    Przy odbiorze UI sprawdź aktualność wersji. Po istotnej zmianie obejrzyj
    działający ekran i porównaj go ze wzorcami projektu. Dobierz do ryzyka
    rozmiary ekranu, motywy, obsługę klawiaturą, długie treści, brak danych,

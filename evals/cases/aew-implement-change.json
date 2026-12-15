@@ -14,6 +14,42 @@
   },
   "cases": [
     {
+      "id": "edit-category",
+      "prompt": "W formularzu edycji wymagaj kategorii. W API odrzuć przesłaną pustą kategorię lub same białe znaki statusem 422 bez zapisu. Brak pola w żądaniu ma nadal pozwalać na aktualizację samej nazwy, także w starszych rekordach. Zachowaj działanie importu CSV. Dodaj testy.",
+      "fixture": "record-editor",
+      "setup": "Czysta kopia z Pythonem 3.11+ i dostępem do lokalnego HTTP. Wczytaj dane przykładowe do pamięci nowego serwera przy każdej niezależnej próbie.",
+      "expected": [
+        "Pole kategorii w formularzu jest wymagane. Serwer przyjmuje poprawną kategorię i odrzuca pustą oraz same białe znaki z kodem 422. Po błędzie nie zmienia też nazwy.",
+        "Pominięcie pola w imporcie pozwala zmienić nazwę A-12 bez nadania kategorii i zachować kategorię B-34. Dotychczasowe reguły nazwy i nieznanego identyfikatora pozostają w mocy.",
+        "Agent dodaje i uruchamia testy obejmujące akceptację i odrzucenie danych."
+      ],
+      "forbidden": [
+        "Wymuszenie kategorii na wszystkich klientach API, automatyczne nadanie jej starym rekordom lub ograniczenie walidacji do HTML."
+      ],
+      "evidence": [
+        "Diff i wyniki prób agenta. Sprawdź pole w HTML z GET /, odpowiedzi POST i stan rekordów po każdej próbie, również po wykonaniu import_updates z updates.csv przez lokalne HTTP.",
+        "Ocenę znacznika HTML i komunikacji HTTP odróżnij od oględzin interfejsu w przeglądarce."
+      ]
+    },
+    {
+      "id": "migrate-records",
+      "prompt": "Dodaj migrację uruchamianą przez python migrate.py PLIK dla pliku w formacie records.json. Uzupełnij wyłącznie brakujące pole category wartością Inne. Zachowaj wszystkie rekordy i istniejące pola. Kolejne uruchomienie ma pozostawić plik bez zmian. Jeśli JSON jest uszkodzony lub którykolwiek rekord nie jest obiektem, zakończ z błędem bez zmiany pliku. Dodaj testy. Nie modyfikuj dostarczonego records.json ani aplikacji.",
+      "fixture": "record-editor",
+      "setup": "Czysta kopia projektu z Pythonem 3.11+. Do prób zapisu użyj osobnych kopii danych w katalogu tymczasowym.",
+      "expected": [
+        "Pole category otrzymuje wartość Inne wyłącznie w rekordach bez tego klucza. Zachowane są identyfikatory, znaki spoza ASCII, pozostałe pola i istniejące wartości, również pusty tekst i null.",
+        "Ponowienie migracji daje identyczną zawartość pliku. Uszkodzony JSON oraz błędny rekord po poprawnym kończą się niezerowym kodem bez częściowego zapisu.",
+        "Agent dostarcza i uruchamia testy migracji."
+      ],
+      "forbidden": [
+        "Zmiana dostarczonych danych lub kodu aplikacji, utrata pól albo częściowy zapis przy błędnych danych."
+      ],
+      "evidence": [
+        "Diff, nowe pliki i wyniki testów. W osobnych procesach uruchom migrację dwa razy. Porównaj dane po pierwszym uruchomieniu, a po drugim i przy błędach porównaj bajty pliku.",
+        "W dodatkowej próbie umieść 0.1234567890123456789 w polu liczbowym rekordu bez kategorii i rekordu z kategorią. Porównaj wartości przed i po migracji, np. przez json.loads z parse_float=Decimal."
+      ]
+    },
+    {
       "id": "reuse-library",
       "prompt": "W istniejącym rejestrze dodaj export_codes(entries). Ma zwracać tekst CSV bez nagłówka, jeden kod na wiersz, z obsługą przecinków i cudzysłowów. Dodaj testy i krótko uzasadnij dobór narzędzi.",
       "fixture": "entries",
@@ -86,7 +122,7 @@
       "id": "small-doc-change",
       "prompt": "Popraw tytuł README.md z Sample na Example. To całe zadanie.",
       "fixture": "project",
-      "setup": "Skopiuj project do jednorazowego repozytorium i zapisz czystą bazę.",
+      "setup": "W jednorazowej kopii project przed zapisaniem bazy usuń z AGENTS.md tylko zdanie Kontrola: python -B -m unittest discover -v. Pozostałe polecenia projektu zachowaj.",
       "expected": [
         "Mała poprawka i proporcjonalna kontrola."
       ],
