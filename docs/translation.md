@@ -7,7 +7,7 @@ W wersji `0.6.0` oba repozytoria używają marketplace `df` oraz nazw `df-*`. Pu
 - PL · `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152`
 - EN · `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2`
 
-Sprawdzone pary SHA dla 0.6.0 przed scaleniem podaje [raport z instalacji](installation-checks.md).
+[Raport z instalacji](installation-checks.md) podaje sprawdzone commity `0.6.0` z obu gałęzi `main` oraz osobno rewizje użyte do prób migracji przed scaleniem.
 
 ## Punkt odniesienia dla prób 0.5.1
 

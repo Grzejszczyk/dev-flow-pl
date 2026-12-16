@@ -2,6 +2,19 @@
 
 ## Weryfikacja 0.6.0
 
+### Instalacja z `main` po scaleniu
+
+16 grudnia 2026 r. zainstalowaliśmy `dev-flow@df` z GitHuba w czterech nowych profilach na Windows. Dla każdego języka użyliśmy Codex CLI 0.178.0-alpha.5 i Claude Code 2.1.349. Tabela pokazuje liczbę skilli wykrytych pod oczekiwanymi nazwami zarówno po instalacji, jak i po odświeżeniu.
+
+| Język | Sprawdzony commit na `main` | Codex | Claude Code |
+| --- | --- | --- | --- |
+| PL | `a73bd06b8a45290d9e8a36281fd78b503b765c56` | 8/8 | 8/8 |
+| EN | `80a1be76f8a7bf6990e6420b2689435b7b2d56e1` | 8/8 | 8/8 |
+
+W każdym profilu potwierdziliśmy aktywną wersję `0.6.0`, właściwy commit oraz zgodność sum SHA-256 wszystkich 19 plików skilli po ujednoliceniu końców linii. Codex zwrócił nazwy `dev-flow:df-*` w `skills/list` w nowym procesie. W Claude Code sprawdziliśmy `plugin list` i `plugin details dev-flow`. Do pobrania EN użyliśmy konta z dostępem do prywatnego repozytorium.
+
+### Instalacja i migracja przed scaleniem
+
 16 grudnia 2026 r. na Windows sprawdziliśmy Codex CLI 0.178.0-alpha.5 i Claude Code 2.1.349. Użyliśmy ośmiu oddzielnych profili, po jednym dla każdej kombinacji języka, klienta i sposobu instalacji. Wersję 0.5.1 pobraliśmy z `main`, a 0.6.0 z GitHuba po pełnym SHA przed scaleniem.
 
 | Język | Wersja wyjściowa 0.5.1 | Testowana wersja 0.6.0 |
@@ -19,7 +32,7 @@ Liczby oznaczają skille wykryte pod oczekiwanymi nazwami. W nowym procesie Code
 
 Po odświeżeniu wszystkich ośmiu instalacji nadal widzieliśmy `0.6.0` i `dev-flow:df-*`. W profilach po migracji nie było aktywnego źródła `aew`. W tych czterech profilach przywróciliśmy później poprzedni SHA i ponownie potwierdziliśmy `0.5.1`, osiem nazw `dev-flow:aew-*` i wszystkie pliki.
 
-Porównanie z wersją wyjściową wykazało zmianę identyfikatorów przy zachowaniu treści procedur i 30 przypadków. Test instalacji nie mierzy wyboru skilla przez model. Po scaleniu sprawdź osobno wynikowe SHA z `main`.
+Porównanie z wersją wyjściową wykazało zmianę identyfikatorów przy zachowaniu treści procedur i 30 przypadków. Test instalacji nie mierzy wyboru skilla przez model.
 
 ## Wyniki historyczne dla 0.5.1
 

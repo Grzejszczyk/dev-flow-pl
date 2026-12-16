@@ -17,11 +17,37 @@ To materiały dla opiekuna projektu. Widoczność, publikacja wydania i udostęp
 
 ## dev-flow v0.6.0 · wydanie pilotażowe
 
-Osiem skilli dla Codex i Claude Code ma teraz prefiks `df-`. Marketplace nazywa się `df`, a identyfikator pluginu to `dev-flow@df`. Procedury i zakres zgód pozostają bez zmian.
+Osiem skilli dev-flow dla Codex i Claude Code pomaga ustalić wymagania, zaplanować pracę, zaimplementować zmianę i przygotować ją do przeglądu. Możesz też wybrać jeden skill, żeby zdiagnozować błąd lub sprawdzić gotowy PR.
 
-**Przejście z 0.5.1 wymaga migracji.** Zanim usuniesz `dev-flow@aew`, zapisz źródło i SHA. Wykonaj [migrację](migration-0.6.0.md) i popraw zapisane wywołania. W nowej sesji sprawdź np. `$dev-flow:df-analyze-change` w Codex lub `/dev-flow:df-analyze-change` w Claude Code. Dla każdej wersji językowej użyj osobnego profilu.
+### Wypróbuj eksport CSV
 
-[Szybki start](../README.md) · [Przykład](../examples/csv-export/) · [Zmiany](../CHANGELOG.md) · [Informacje zwrotne](../CONTRIBUTING.md)
+Jak zapisać kod `B,2`, żeby przecinek nie rozdzielił go na dwie kolumny? [Przykład](../examples/csv-export/) prowadzi od tego pytania do testów i opisu PR. Po sklonowaniu repozytorium uruchom w jego katalogu głównym dwa polecenia. Wystarczy Python 3.11 lub nowszy.
+
+```sh
+python examples/csv-export/export_codes.py
+python -B -m unittest discover -s examples/csv-export -v
+```
+
+W wyniku zobaczysz `"B,2"` w jednym polu. Trzy testy powinny zakończyć się wynikiem `OK`.
+
+### Zacznij pracę z agentem
+
+[Szybki start](../README.md#szybki-start) pokazuje, jak zainstalować `dev-flow@df`. W nowej sesji w katalogu [przykładowego rejestru](../evals/fixtures/entries/) spróbuj takiego polecenia.
+
+> Przeanalizuj dodanie eksportu CSV. Podaj kryteria odbioru dla przecinków i cudzysłowów. Na razie nie zmieniaj plików.
+
+Aby wskazać skill wprost, poprzedź polecenie `$dev-flow:df-analyze-change` w Codex lub `/dev-flow:df-analyze-change` w Claude Code. Dla każdego języka użyj osobnego profilu.
+
+### Przejście z 0.5.1
+
+Marketplace zmienił nazwę z `aew` na `df`, a skille mają teraz prefiks `df-`. Zanim usuniesz `dev-flow@aew`, zapisz źródło i SHA. [Instrukcja migracji i powrotu](migration-0.6.0.md) opisuje zmianę instalacji i zapisanych wywołań.
+
+### Sprawdzone wersje pluginu
+
+- PL · `a73bd06b8a45290d9e8a36281fd78b503b765c56`
+- EN · `80a1be76f8a7bf6990e6420b2689435b7b2d56e1`
+
+[Wyniki instalacji](installation-checks.md) · [Historia zmian](../CHANGELOG.md) · [Zgłoś problem lub pomysł](../CONTRIBUTING.md)
 
 ## Propozycja wpisu na LinkedIn
 
