@@ -1,6 +1,6 @@
 # Praca nad dev-flow-pl
 
-To repozytorium rozwija instrukcje, skille i szablony. Wspólny standard opisuje
+To repozytorium rozwija instrukcje, skille i szablony [polskiej wersji dev-flow](https://github.com/Grzejszczyk/dev-flow-pl). Wspólny standard opisuje
 [workflow](docs/workflow.md), a zakres uprawnień [authorization](docs/authorization.md).
 Czytaj pozostałe dokumenty wtedy, gdy dotyczą zadania.
 W tym repozytorium nie ma GitHub Actions. Wymagane kontrole wykonuj lokalnie
@@ -22,6 +22,15 @@ przed przygotowaniem PR i podawaj ich wyniki.
 - Skille są samodzielne: po skopiowaniu pojedynczego folderu nie mogą wymagać
   plików spoza niego. Nie duplikuj w nich całego standardu.
 
+## Tłumaczenie
+
+- Zmiany wspólnego standardu zaczynaj w polskim repozytorium. Przestrzegaj
+  [procedury aktualizacji](docs/translation.md). Zachowaj znaczenie zgód,
+  wyjątków i kryteriów weryfikacji.
+- Instrukcje i opisy pisz po polsku. Zachowaj angielskie nazwy plików
+  i identyfikatory skilli. Przypisuj wyniki prób do badanej wersji językowej
+  i rewizji.
+
 ## Git i publikacja
 
 - Główna gałąź to main. Nie usuwaj jej lokalnie ani zdalnie.
@@ -41,7 +50,6 @@ przed przygotowaniem PR i podawaj ich wyniki.
 
 ## Jakość
 
-- Instrukcje i opisy pisz po polsku; nazwy skilli i plików po angielsku.
 - Zmieniaj najmniejszy potrzebny zestaw zasad. Sprawdzaj sprzeczności,
   zbędne zgody i rozszerzenie zakresu, także przy edycji samych instrukcji.
 - Nowy skill: wyraźny cel, warunki uruchomienia, wejście, wynik i ograniczenia.
@@ -54,7 +62,7 @@ przed przygotowaniem PR i podawaj ich wyniki.
   bazy poleceniem `git diff --check origin/main...HEAD`. Zmiana walidatora
   wymaga odpowiednich testów.
 - Zmiana znaczenia procedury wymaga sprawdzenia odpowiednich scenariuszy
-  w docs/pilot.md. Odnotuj, czy przegląd był statyczny, czy wykonano przebieg
+  w [instrukcji pilotażu](docs/pilot.md). Odnotuj, czy przegląd był statyczny, czy wykonano przebieg
   z agentem; nie utożsamiaj tych kontroli.
 - Nie commituj sekretów, lokalnych logów, śladów z danymi klientów ani ustawień
   zawierających dane dostępowe.

@@ -1,230 +1,92 @@
-# dev-flow-pl
+# <img src="assets/mark.svg" width="38" height="38" alt=""> dev-flow
 
-Wspólny standard współpracy człowieka i agentów AI: od ustalenia celu do
-sprawdzenia działającej zmiany po publikacji.
+**Od pomysłu do sprawdzonego PR.** Osiem skilli dla Codex i Claude Code pomaga ustalić zakres zmiany, napisać kod i sprawdzić wynik przed scaleniem.
 
-**Standard jest w fazie pilotażu.** Wersję pluginu podaje [manifest pakietu](plugin.json).
-Przed instalacją sprawdź wersję i SHA wybranego commitu.
+[Pilotaż · 0.5.1](CHANGELOG.md) · [Przykład CSV](examples/csv-export/) · [Wyniki prób](docs/pilot.md#wykonane-próby) · [MIT](LICENSE)
 
-Instrukcje są po polsku, a nazwy plików i skilli po angielsku. Plugin
-nazywa się `dev-flow`, marketplace ma identyfikator `aew`, a nazwy skilli zaczynają się od `aew-`.
-Zmianę źródła istniejącej instalacji opisuje
-[instrukcja](docs/plugin-installation.md#zmiana-źródła-marketplace).
+## Po co dev-flow?
 
-## Zacznij tutaj
+Zlecasz agentowi poprawkę błędu. Po czym poznasz, że działa? Skill diagnostyczny prowadzi od odtworzenia błędu przez ustalenie przyczyny do powtórzenia tej samej próby po poprawce. Jeśli zlecasz tylko diagnozę, agent ma zostawić kod bez zmian.
 
-- [Instalacja w Codex przez PowerShell](#instalacja-i-aktualizacja-w-powershell)
-- [Instalacja w Claude Code](#instalacja-w-claude-code)
-- [Jak zlecać zadania różnym modelom](docs/model-guidance.md) i
-  [wyniki porównania Astry, Sol i Terry](docs/pilot-2026-12-15.md).
-- [Wdrożenie standardu we własnym projekcie](docs/adoption.md) jest opcjonalne.
-  Jeśli je wybierasz, zapisz w [profilu projektu](templates/project-profile.md) pełny SHA
-  standardu i reguły swojego repozytorium. Weź pod uwagę [przebieg pracy](docs/workflow.md)
-  i [zakres uprawnień](docs/authorization.md).
-
-W pierwszym [pilotażu](docs/pilot.md) możesz wypróbować standard na małej poprawce,
-funkcji z testami i zmianie wymagającej analizy migracji. Oceń wyniki według
-[zasad weryfikacji](docs/verification.md).
-
-Po pilotażu zrezygnowaliśmy z rozszerzenia skilli o pracę z subagentami.
-W trzech badanych zadaniach jeden agent osiągnął te same wyniki przy mniejszym
-zużyciu tokenów. [Pomiary i uzasadnienie decyzji](docs/pilot-2026-11-26.md)
-
-## Instalacja w Claude Code
-
-W sesji Claude Code (od wersji 2.1.275) wpisz:
-
-```text
-/plugin install dev-flow --marketplace Grzejszczyk/dev-flow-pl
+```mermaid
+flowchart LR
+    A[Cel] --> B[Analiza] --> C[Kod] --> D[Testy] --> E[Review] --> F[PR]
+    E -->|Poprawki| C
 ```
 
-[Instrukcja dla Claude Code](docs/claude-code.md) opisuje instalację z GitHuba,
-sprawdzenie dostępnych skilli oraz użycie zasad projektu z `AGENTS.md`.
-Claude Code i Codex korzystają z tych samych plików w `skills/`.
+Możesz użyć jednego skilla. Przy większej zmianie przyda się plan, a po wdrożeniu sprawdzenie działającej wersji. O tym, co wolno wykonać, decydują [udzielone zgody i reguły projektu](docs/authorization.md).
 
-## Instalacja i aktualizacja w PowerShell
+## Szybki start
 
-Poniższe polecenia dotyczą Codex.
+### Bez instalacji
 
-Wymagane są Codex CLI obsługujący pluginy, Git oraz dostęp do tego repozytorium.
-Jeśli repozytorium jest prywatne, potrzebne jest także uwierzytelnienie Git.
-Sprawdź dostępność poleceń:
+Po sklonowaniu repozytorium uruchom w jego katalogu głównym dwa polecenia. Potrzebujesz Pythona 3.11 lub nowszego.
 
-```powershell
-codex --version
-codex plugin add --help
+```sh
+python examples/csv-export/export_codes.py
+python -B -m unittest discover -s examples/csv-export -v
 ```
 
-Gdy PowerShell zgłasza, że nie rozpoznaje `codex`, użyj
-[instrukcji poniżej](#powershell-nie-rozpoznaje-codex).
+Sprawdź, czy `"B,2"` pozostaje jednym polem i czy przechodzą trzy testy. [Przykład od wymagania do PR](examples/csv-export/) zawiera polecenia dla agenta, kryteria odbioru i wynik review.
 
-### Pierwsza instalacja
+### Z agentem
 
-```powershell
+Wybierz jeden z klientów. Do instalacji z GitHuba potrzebujesz Gita i dostępu do repozytorium. Obie wersje językowe używają `dev-flow@aew`. Jeśli masz już źródło `aew`, sprawdź jego adres przed instalacją. Dla każdej wersji użyj osobnego profilu.
+
+**Codex CLI** · [Instalacja, aktualizacja i PowerShell](docs/plugin-installation.md)
+
+```sh
 codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref main
 codex plugin add dev-flow@aew
 codex plugin list --marketplace aew --json
 ```
 
-`--ref main` wybiera gałąź `main`, której zawartość zmienia się po merge.
-Dla instalacji powtarzalnej wybierz pełny SHA zamiast `main`, zgodnie
-z [instrukcją instalacji](docs/plugin-installation.md#instalacja-z-githuba).
-Samo opublikowanie nowej wersji nie zmienia źródła przypiętego do starego SHA.
+**Claude Code** · [Instalacja i reguły projektu](docs/claude-code.md)
 
-### Aktualizacja istniejącej instalacji
-
-Poniższa procedura ponownie instaluje plugin i pozwala przejść ze starego
-SHA na `main`. Najpierw sprawdź istniejące źródło i instalację:
-
-```powershell
-codex plugin marketplace list --json
-codex plugin list --marketplace aew --json
+```sh
+claude plugin marketplace add Grzejszczyk/dev-flow-pl
+claude plugin install dev-flow@aew
+claude plugin details dev-flow
 ```
 
-Potwierdź, że `aew` jest źródłem tego pluginu i nie udostępnia innych
-pluginów. Zapisz poprzedni adres źródła i pełny SHA, aby móc wrócić do instalacji.
-Poniższe polecenia zastępują źródło wersją z `Grzejszczyk/dev-flow-pl`:
+Otwórz nową sesję. W katalogu [przykładowego rejestru](evals/fixtures/entries/) wypróbuj polecenie bez podawania nazwy skilla.
 
-```powershell
-& {
-    $ErrorActionPreference = 'Stop'
-    function Invoke-CodexStep {
-        codex @args
-        if ($LASTEXITCODE -ne 0) {
-            throw "Polecenie 'codex $args' zwróciło kod $LASTEXITCODE."
-        }
-    }
+> Przeanalizuj dodanie eksportu CSV. Podaj kryteria odbioru dla przecinków i cudzysłowów. Na razie nie zmieniaj plików.
 
-    Invoke-CodexStep plugin remove dev-flow@aew
-    Invoke-CodexStep plugin marketplace remove aew
-    Invoke-CodexStep plugin marketplace add Grzejszczyk/dev-flow-pl --ref main
-    Invoke-CodexStep plugin add dev-flow@aew
-    Invoke-CodexStep plugin list --marketplace aew --json
-}
-```
-
-Po błędzie blok zatrzyma się. Sprawdź listę źródeł i stan pluginu, zanim wznowisz aktualizację.
-Na końcu potwierdź wersję zgodną z [manifestem](plugin.json),
-`installed: true` i `enabled: true`. Rozpocznij nowy chat; jeśli aplikacja
-nadal pokazuje stare skille, uruchom ją ponownie.
-Wariant z przypiętym SHA i odzyskiwanie instalacji opisuje
-[pełna instrukcja](docs/plugin-installation.md).
-
-### PowerShell nie rozpoznaje codex
-
-Komunikat „codex nie jest rozpoznawany jako nazwa polecenia” oznacza, że
-PowerShell nie znajduje CLI. W aplikacji polecenie może być dostępne,
-chociaż zwykły terminal nie ma go w `PATH`.
-
-Jeśli CLI jest już na dysku, poniższy przykład szuka go w typowym katalogu
-instalatora oraz w katalogach aplikacji Windows i tworzy alias w bieżącej sesji.
-Gdy znajdzie kilka plików, wybiera ostatnio zmodyfikowany:
-
-```powershell
-$codexPaths = @(
-    "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe"
-    "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe"
-)
-$codexExe = Get-ChildItem -Path $codexPaths -File -ErrorAction SilentlyContinue |
-    Sort-Object LastWriteTime -Descending |
-    Select-Object -First 1
-
-if ($null -eq $codexExe) {
-    throw "Nie znaleziono codex.exe. Zainstaluj Codex CLI lub wskaż jego pełną ścieżkę."
-}
-
-Set-Alias -Name codex -Value $codexExe.FullName
-codex --version
-```
-
-Alias działa tylko do zamknięcia tego okna PowerShella; nie zmienia trwale
-`PATH` ani profilu użytkownika. Następnie można wykonać powyższe polecenia
-`codex plugin …`. Przy innej lokalizacji wskaż istniejący `codex.exe`:
-
-```powershell
-Set-Alias -Name codex -Value 'C:\sciezka\do\codex.exe'
-```
-
-Zastąp przykładową ścieżkę własną. Jeśli CLI nie jest zainstalowany, skorzystaj
-z [oficjalnej instrukcji instalacji Codex CLI](https://learn.chatgpt.com/docs/cli)
-i otwórz nowe okno PowerShella.
-
-## Co jest gdzie
-
-| Materiał | Odpowiedzialność |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | Zasady rozwijania tego repozytorium. |
-| [docs/](docs/) | Wspólny proces, uprawnienia, adopcja, weryfikacja i pilotaż. |
-| [templates/](templates/) | Materiały do dostosowania do projektu i zadania. |
-| [skills/](skills/) | Samodzielne procedury dla agentów z metadanymi Codex. |
-| [plugin.json](plugin.json) | Tożsamość, wersja i opis instalowalnego pakietu. |
-| [Marketplace](.agents/plugins/marketplace.json) | Katalog aew wskazujący ten pakiet. |
-| [scripts/validate.py](scripts/validate.py) | Lokalna kontrola struktury, skilli, pakietu i linków. |
+Oczekuj analizy i braku zmian w plikach. Aby wskazać skill wprost, poprzedź polecenie `$dev-flow:aew-analyze-change` w Codex lub `/dev-flow:aew-analyze-change` w Claude Code.
 
 ## Skille
 
-| Skill | Kiedy go użyć |
+| Zadanie | Skill |
 | --- | --- |
-| [aew-create-application](skills/aew-create-application/SKILL.md) | Budowa i uruchomienie nowej aplikacji, również w istniejącym repozytorium. |
-| [aew-setup-project](skills/aew-setup-project/SKILL.md) | Przygotowanie lub zatwierdzona adaptacja standardu do projektu. |
-| [aew-analyze-change](skills/aew-analyze-change/SKILL.md) | Analiza zmiany przed implementacją. |
-| [aew-plan-change](skills/aew-plan-change/SKILL.md) | Plan implementacji z ustaleń rozmowy, w repozytorium lub tylko w czacie. |
-| [aew-implement-change](skills/aew-implement-change/SKILL.md) | Implementacja funkcji, poprawka lub refaktoryzacja z kontrolą zachowania. |
-| [aew-debug-change](skills/aew-debug-change/SKILL.md) | Diagnoza błędu i naprawa wyłącznie w zleconym zakresie. |
-| [aew-review-change](skills/aew-review-change/SKILL.md) | Przegląd ustalonej wersji diffu i wymagań. |
-| [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) | Przygotowanie zmiany do review oraz utworzenie PR w dozwolonym zakresie. |
+| Zbuduj i uruchom nową aplikację | [aew-create-application](skills/aew-create-application/SKILL.md) |
+| Dostosuj standard do istniejącego projektu | [aew-setup-project](skills/aew-setup-project/SKILL.md) |
+| Ustal zakres, ryzyko i kryteria odbioru | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) |
+| Zapisz plan w repozytorium lub w rozmowie | [aew-plan-change](skills/aew-plan-change/SKILL.md) |
+| Dodaj funkcję, popraw błąd lub wykonaj refaktoryzację | [aew-implement-change](skills/aew-implement-change/SKILL.md) |
+| Odtwórz problem i ustal przyczynę | [aew-debug-change](skills/aew-debug-change/SKILL.md) |
+| Sprawdź konkretną zmianę pod kątem regresji | [aew-review-change](skills/aew-review-change/SKILL.md) |
+| Zweryfikuj zmianę i przygotuj pull request | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) |
 
-Przykładowo budowę aplikacji do notatek zacznij od `aew-create-application`.
-Do dodania eksportu w działającej aplikacji wybierz `aew-implement-change`,
-a do przyjęcia dev-flow w repozytorium `aew-setup-project`.
-Zlecenie samej analizy lub planu nie upoważnia do budowy aplikacji.
+## Co pokazały próby?
 
-Katalog `skills/` jest wspólnym źródłem procedur i pluginu. Samo sklonowanie
-repozytorium nie instaluje skilli. Instalację opisuje [instrukcja](docs/plugin-installation.md),
-a zastosowanie w projektach [adopcja](docs/adoption.md).
-[Historyczny odbiór instalacji pluginu 0.1.0](docs/plugin-verification.md) opisuje
-instalację i wykrywanie skilli z poprzedniego repozytorium.
+W [polskim pilotażu migracji](docs/pilot-2026-12-15.md) wszystkie rozwiązania przeszły własne testy. Osobne porównanie danych wykryło utratę precyzji. Przed doprecyzowaniem instrukcji pełną precyzję zachowały **3 z 6** rozwiązań, po zmianie **6 z 6**. Próba była za mała, żeby przypisać różnicę wyłącznie instrukcji.
 
-## Zasady projektowania
+W [porównaniu PL i EN](docs/pilot-pl-en-0.5.1.md) obie wersje spełniły kryteria analizy, review i implementacji przy jawnym wyborze skilla. [Testy instalacji](docs/installation-checks.md) i [30 scenariuszy](evals/README.md) opisują osobne kontrole.
 
-- Kryteria akceptacji i dowody weryfikacji określają ukończenie zadania.
-- Zakres procedury zależy od ryzyka: literówka nie wymaga pełnego planu ani ADR.
-- Uzgodnione decyzje, propozycje, niewiadome i obserwacje mają odrębny status.
-- Jedna informacja ma jedno utrzymywane źródło; pozostałe pliki do niego odsyłają.
-- Instrukcje wspierają wykonanie; kontrole CI i ustawienia repozytorium egzekwują
-  wybrane wymagania technicznie.
-- Standard nie nadaje uprawnień do cudzych systemów ani do produkcji.
+## Dalsze plany
+
+Chcemy sprawdzić automatyczny dobór skilli na większej próbie, porównać obie wersje przy migracjach danych i zebrać doświadczenia z innych projektów. [Zgłoś przypadek lub propozycję](CONTRIBUTING.md).
 
 ## Weryfikacja repozytorium
 
-Wymagany Python 3.11+; walidator i jego testy korzystają wyłącznie z biblioteki
-standardowej.
-
-```text
+```sh
 python scripts/validate.py
 python scripts/validate_evals.py
 python -m unittest discover -s tests -v
 git diff --check
 ```
 
-W tym repozytorium nie skonfigurowano GitHub Actions. Powyższe kontrole
-uruchamiaj lokalnie. Po commicie sprawdź cały zakres PR poleceniem
-`git diff --check origin/main...HEAD` względem aktualnej bazy i podaj wyniki w PR.
+Kontrole działają lokalnie. Sprawdzają strukturę, katalogi pluginu i walidatory. [Zachowanie agenta](docs/pilot.md) wymaga osobnych prób.
 
-Zachowanie agenta sprawdza się osobno. [Instrukcja ewaluacji](evals/README.md)
-opisuje przypadki i sposób przeprowadzenia prób.
-[Raport z pilotażu z 2 listopada 2026](docs/pilot-2026-11-02.md) dokumentuje
-próby wcześniejszej wersji standardu w jednorazowych repozytoriach testowych.
-
-## Źródła techniczne
-
-Sprawdzone 2026-10-29. Materiały opisują nasz proponowany proces; poniższe źródła
-wyjaśniają mechanizmy Codex, na których opieramy dystrybucję.
-
-- [Instrukcje AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
-- [Tworzenie i odkrywanie skilli](https://learn.chatgpt.com/docs/build-skills)
-- [Pakowanie pluginu](https://developers.openai.com/plugins/build/plugins)
-
-## Licencja
-
-Materiały są udostępniane na licencji [MIT](LICENSE).
+[Przebieg pracy](docs/workflow.md) · [Adopcja](docs/adoption.md) · [Weryfikacja](docs/verification.md) · [Dobór modelu](docs/model-guidance.md) · [Szablony](templates/) · [Wersje językowe](docs/translation.md)

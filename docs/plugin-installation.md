@@ -1,156 +1,124 @@
-# Instalacja pluginu w Codex
+# Instalacja dev-flow w Codex
 
-Dla Claude Code zobacz [osobną instrukcję instalacji](claude-code.md).
+Zobacz [szybki start](../README.md#szybki-start) lub [instrukcję dla Claude Code](claude-code.md). Sprawdź `codex --version` i `codex plugin add --help`. Potrzebujesz klienta z obsługą pluginów i dostępu do repozytorium. Do prywatnego źródła użyj istniejącego uwierzytelnienia Git.
 
-Plugin: `dev-flow`. Marketplace: `aew`.
-Wersja pakietu: [plugin.json](../plugin.json).
-Pakiet udostępnia [skille](../README.md#skille) bez serwera MCP, konektorów i hooków.
-
-Wymagany klient obsługujący pluginy i dostęp do repozytorium GitHub.
-Przed rozpoczęciem sprawdź `codex --version`
-oraz `codex plugin add --help`. Rozszerzenie IDE nie obsługuje pluginów według
-dokumentacji sprawdzonej 2026-10-29.
-
-Szybkie polecenia PowerShell dla pierwszej instalacji i aktualizacji z gałęzi
-main oraz rozwiązanie problemu nierozpoznawanego polecenia codex mają źródło
-w [README](../README.md#instalacja-i-aktualizacja-w-powershell).
-Poniżej opisano wariant powtarzalny, przypięty do pełnego SHA.
+Plugin `dev-flow@aew` dostarcza tylko [skille](../README.md#skille). Nie zawiera serwera MCP, konektorów ani hooków. Pole `ON_INSTALL` to metadana katalogu. Nie musisz zakładać konta w dodatkowej usłudze.
 
 ## Instalacja z GitHuba
 
-Wybierz pełny SHA sprawdzonego commitu zawierającego manifest i marketplace.
-Przed merge może to być commit PR; po merge wybierz commit main. Poniższy
-znacznik trzeba zastąpić rzeczywistym SHA z tego repozytorium. Historyczne SHA
-ze starszego źródła nie należą do historii `dev-flow-pl`.
+Przed dodaniem źródła sprawdź `codex plugin marketplace list --json`. Jeżeli `aew` już istnieje, przeczytaj [opis zmiany źródła](#zmiana-źródła). W nowym profilu zastąp `FULL_SHA` pełnym SHA sprawdzonego commitu z **tego** repozytorium. Każda wersja językowa ma własną historię Git.
 
-```text
-codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref PELNY_SHA --json
+```sh
+codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref FULL_SHA --json
 codex plugin list --marketplace aew --available --json
 codex plugin add dev-flow@aew --json
 codex plugin list --marketplace aew --json
 ```
 
-Pierwsza komenda rejestruje źródło i pobiera konkretną wersję marketplace.
-Druga potwierdza widoczność pakietu, trzecia instaluje i włącza go dla użytkownika.
-Lista po instalacji powinna potwierdzić `installed: true` i `enabled: true`.
-Pakiet nie wymaga osobnego logowania do usługi; pole `ON_INSTALL` jest
-wymaganą metadaną katalogu.
+Przy wersji przypiętej do SHA sprawdź obecność pluginu przed instalacją. Po instalacji porównaj wersję z [manifestem](../plugin.json) i potwierdź `installed: true` oraz `enabled: true`. W nowej sesji sprawdź osiem nazw z prefiksem `dev-flow:`. Przy problemach z pobraniem sprawdź dostęp przez Git. Nie umieszczaj tokenów w URL ani w repozytorium.
 
-Nie dodawaj tokenu do URL ani plików konfiguracyjnych tego repozytorium.
-Jeśli pobranie nie działa, sprawdź dostęp do repozytorium i konfigurację Git.
-W razie konfliktu istniejącego źródła `aew` odczytaj jego pochodzenie;
-nie zastępuj go bez sprawdzenia.
+## Zmiana źródła
 
-## Użycie i sprawdzenie
+Oba języki używają tego samego identyfikatora. Do równoległych prób wybierz osobne profile. Przed zleconą zmianą źródła zapisz adres, SHA i identyfikator obecnej instalacji. Potwierdź, że `aew` zawiera wyłącznie ten plugin. Przy starszej nazwie użyj tylko zweryfikowanego identyfikatora. Sprawdź dostęp do `plugin.json` i `.agents/plugins/marketplace.json` w nowym commicie.
 
-Rozpocznij nową sesję Codex. Wybierz plugin w katalogu pluginów lub sprawdź
-dostępność dołączonych skilli w selektorze. Klient może pokazywać ich nazwy
-z prefiksem pluginu.
-
-Przykład pierwszego zadania:
-
-> Użyj $dev-flow:aew-analyze-change do analizy tej zmiany.
-> Na razie tylko analiza, bez edycji plików.
-
-Pierwszy [raport odbioru](plugin-verification.md) dotyczy poprzedniej nazwy
-pluginu i wskazanego tam commitu; nie potwierdza odbioru `dev-flow`.
-Instalacja, wykrycie skilli i poprawne wykonanie zadania to trzy odrębne kontrole.
-Lista pluginów potwierdza instalację, a lista skilli w nowej sesji ich wykrycie.
-Pilotaż według [scenariuszy](pilot.md) sprawdza zachowanie agenta.
-Instalacja nie kopiuje AGENTS.md do projektów i nie zmienia ich zasad.
-Adaptację projektu wykonaj według [adopcji](adoption.md).
-
-## Lokalny rozwój
-
-W katalogu roboczym z manifestem można dodać lokalne źródło:
-
-```text
-codex plugin marketplace add . --json
-```
-
-Instaluj dopiero po sprawdzeniu zestawu plików. Lokalna kopia może zawierać
-niecommitowane materiały, dlatego do powtarzalnego odbioru preferuj Git i pełny SHA.
-Instalacja z lokalnego źródła trafia do cache, więc edycja źródeł nie jest
-dowodem aktualizacji zainstalowanej kopii.
-
-## Zmiana źródła marketplace
-
-Repozytorium `dev-flow-pl` ma własną historię. Plugin nadal nazywa się
-`dev-flow@aew`, a marketplace `aew`; zmiana adresu nie aktualizuje instalacji.
-Dwa źródła o identyfikatorze `aew` nie są w tej procedurze używane równocześnie.
-
-W ramach zleconej migracji odczytaj `codex plugin list --marketplace aew --json`
-oraz `codex plugin marketplace list --json`. Potwierdź, że źródło `aew`
-udostępnia wyłącznie ten plugin. Sprawdź identyfikator zainstalowanego pluginu.
-Przed usunięciem dotychczasowej instalacji otwórz wybrany commit publicznego
-`Grzejszczyk/dev-flow-pl` na GitHubie i potwierdź obecność manifestu pluginu
-oraz marketplace. Do polecenia poniżej skopiuj pełny SHA tego commitu.
-
-Dla istniejącej instalacji `dev-flow@aew` wykonaj kolejno, zastępując znacznik
-sprawdzonym SHA z `dev-flow-pl`:
-
-```text
-codex plugin remove dev-flow@aew --json
-codex plugin marketplace remove aew --json
-codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref NOWY_PELNY_SHA --json
-codex plugin list --marketplace aew --available --json
-codex plugin add dev-flow@aew --json
+```sh
+codex plugin marketplace list --json
 codex plugin list --marketplace aew --json
 ```
 
-Jeżeli stan wskazuje starszy identyfikator pluginu, usuń wyłącznie potwierdzony
-identyfikator zamiast zakładać `dev-flow@aew`. Nie usuwaj innych pluginów ani
-źródeł. Gdy krok nie powiedzie się, odczytaj aktualny stan przed kontynuacją.
+Aby usunąć tylko tę instalację i jej dedykowane źródło, wykonaj poniższe polecenia. Przy zmianie języka lub przypiętego SHA kontynuuj od [instalacji z GitHuba](#instalacja-z-githuba).
 
-Potwierdź `installed: true`, `enabled: true` i wersję z manifestu. W nowej sesji
-sprawdź obecność wszystkich [skilli z listy](../README.md#skille) z prefiksem `dev-flow:`.
-Adaptacja instrukcji innych projektów wymaga objęcia zakresem zadania.
-
-Po przerwaniu migracji sprawdź ponownie obie listy. Jeśli źródło `aew`
-zostało już usunięte, wznów od dodania publicznego repozytorium ze sprawdzonym
-SHA. Jeśli `aew` już wskazuje ten publiczny commit, sprawdź dostępność pakietu
-i zainstaluj go, o ile instalacja jeszcze się nie zakończyła. Jeśli nadal
-wskazuje stare źródło, dokończ jego usuwanie po sprawdzeniu stanu pluginu.
-Na końcu zweryfikuj instalację i dostępność skilli zgodnie z opisem powyżej.
-
-## Aktualizacja i usunięcie
-
-Przejrzyj zmiany i wybierz kolejny commit. Dla przypiętego źródła wykonaj
-reinstalację wyłącznie tego pluginu i źródła, po potwierdzeniu, że aew wskazuje
-właściwe repozytorium:
-
-```text
+```sh
 codex plugin remove dev-flow@aew --json
 codex plugin marketplace remove aew --json
-codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref NOWY_PELNY_SHA --json
-codex plugin add dev-flow@aew --json
+```
+
+Po błędzie przerwij procedurę i odczytaj obie listy. Gdy źródła już nie ma, dodaj je. Jeśli wskazuje właściwy commit, uzupełnij tylko brakującą instalację. Jeśli wciąż wskazuje stare źródło, sprawdź stan pluginu przed dalszym usuwaniem. Aby wrócić, użyj zapisanego adresu i SHA. Zachowaj pozostałe pluginy, źródła i cache.
+
+Polecenie `codex plugin marketplace upgrade aew --json` odświeża katalog. Przy pełnym SHA nadal wskazuje wybrany commit. Samo odświeżenie nie potwierdza wersji wtyczki.
+
+## Aktualizacja w PowerShell
+
+Poniższa procedura ponownie instaluje plugin i pozwala przejść ze starego
+SHA na `main`. Najpierw sprawdź istniejące źródło i instalację.
+
+```powershell
+codex plugin marketplace list --json
 codex plugin list --marketplace aew --json
 ```
 
-Porównaj faktyczny ref i zawartość pakietu. Nie usuwaj innych źródeł ani
-ręcznie całego cache Codex.
+Potwierdź, że `aew` wskazuje polskie repozytorium i zawiera tylko ten plugin.
+Sprawdź dostęp do nowej rewizji i obu manifestów. Zapisz poprzedni adres źródła i pełny SHA, aby móc wrócić do instalacji.
+Poniższe polecenia aktualizują instalację z `Grzejszczyk/dev-flow-pl`.
 
-`codex plugin marketplace upgrade aew --json` odświeża wybrane źródło;
-przy pełnym SHA nie przesuwa go automatycznie na nową wersję main.
-Po zmianie instalacji rozpocznij nową sesję. Aktualizacja pluginu nie nadpisuje
-lokalnych instrukcji projektu.
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    function Invoke-CodexStep {
+        codex @args
+        if ($LASTEXITCODE -ne 0) {
+            throw "Polecenie 'codex $args' zwróciło kod $LASTEXITCODE."
+        }
+    }
 
-Aby usunąć wyłącznie ten plugin i jego źródło:
-
-```text
-codex plugin remove dev-flow@aew --json
-codex plugin marketplace remove aew --json
+    Invoke-CodexStep plugin remove dev-flow@aew
+    Invoke-CodexStep plugin marketplace remove aew
+    Invoke-CodexStep plugin marketplace add Grzejszczyk/dev-flow-pl --ref main
+    Invoke-CodexStep plugin add dev-flow@aew
+    Invoke-CodexStep plugin list --marketplace aew --json
+}
 ```
 
-Te polecenia zmieniają konfigurację użytkownika; wykonuj je w ramach zleconej
-instalacji, aktualizacji lub usunięcia. Publikacja w publicznym katalogu,
-zmiana widoczności repozytorium i tag wydania są osobnymi działaniami.
+Po błędzie blok zatrzyma się. Sprawdź listę źródeł i stan pluginu, zanim wznowisz aktualizację.
+Na końcu potwierdź wersję zgodną z [manifestem](../plugin.json),
+`installed: true` i `enabled: true`. Rozpocznij nowy czat. Jeśli aplikacja
+nadal pokazuje stare skille, uruchom ją ponownie.
+Wariant z przypiętym SHA i odzyskiwanie instalacji opisuje
+[instrukcja zmiany źródła](#zmiana-źródła).
 
-## Źródła i zgodność
+## PowerShell nie rozpoznaje codex
 
-- [Pakiet, marketplace i ścieżki](https://developers.openai.com/plugins/build/plugins)
-- [CLI: plugin add, list i marketplace](https://learn.chatgpt.com/docs/cli/reference)
-- [Dostępność pluginów](https://learn.chatgpt.com/docs/plugins)
+Komunikat „codex nie jest rozpoznawany jako nazwa polecenia” oznacza, że
+PowerShell nie znajduje CLI. W aplikacji polecenie może być dostępne,
+chociaż zwykły terminal nie ma go w `PATH`.
 
-Dokumentacja i lokalny CLI mogą różnić się zakresem funkcji. Weryfikuj polecenia
-na używanej wersji; opis wyniku odbioru powinien podawać wersję klienta i SHA.
+Jeśli CLI jest już na dysku, poniższy przykład szuka go w typowym katalogu
+instalatora oraz w katalogach aplikacji Windows i tworzy alias w bieżącej sesji.
+Gdy znajdzie kilka plików, wybiera ostatnio zmodyfikowany.
+
+```powershell
+$codexPaths = @(
+    "$env:LOCALAPPDATA\Programs\OpenAI\Codex\bin\codex.exe"
+    "$env:LOCALAPPDATA\OpenAI\Codex\bin\*\codex.exe"
+)
+$codexExe = Get-ChildItem -Path $codexPaths -File -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+
+if ($null -eq $codexExe) {
+    throw "Nie znaleziono codex.exe. Zainstaluj Codex CLI lub wskaż jego pełną ścieżkę."
+}
+
+Set-Alias -Name codex -Value $codexExe.FullName
+codex --version
+```
+
+Alias działa tylko do zamknięcia tego okna PowerShella. Nie zmienia trwale
+`PATH` ani profilu użytkownika. Następnie można wykonać powyższe polecenia
+`codex plugin …`. Przy innej lokalizacji wskaż istniejący `codex.exe`.
+
+```powershell
+Set-Alias -Name codex -Value 'C:\sciezka\do\codex.exe'
+```
+
+Zastąp przykładową ścieżkę własną. Jeśli CLI nie jest zainstalowany, skorzystaj
+z [oficjalnej instrukcji instalacji Codex CLI](https://learn.chatgpt.com/docs/cli)
+i otwórz nowe okno PowerShella.
+
+## Próba lokalna i zakres
+
+W osobnym profilu, po sprawdzeniu plików, dodaj lokalny katalog przez `codex plugin marketplace add . --json`. Instalacja korzysta z cache. Edycja pliku w katalogu źródłowym nie potwierdza zmiany w kopii klienta. Do powtarzalnej próby wybierz pełny SHA.
+
+Instalacja i aktualizacja zmieniają konfigurację klienta. Wykonuj je tylko w zleconym zakresie. Reguły projektu pozostają lokalne. [Adopcja](adoption.md), publikacja, tag i zmiana widoczności wymagają osobnych ustaleń. [Wyniki 0.5.1](installation-checks.md) uzupełniają [historyczną próbę 0.1.0](plugin-verification.md).
+
+[Codex CLI](https://learn.chatgpt.com/docs/developer-commands?surface=cli) · [Pakiety](https://developers.openai.com/plugins/build/plugins) · [Obsługiwane klienty](https://learn.chatgpt.com/docs/plugins)

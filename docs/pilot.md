@@ -1,7 +1,7 @@
 # Pilotaż standardu i skilli
 
 Celem jest sprawdzenie zachowania agenta oraz kosztu procesu.
-Poniższe przypadki są scenariuszami do wykonania, a nie wynikami ewaluacji.
+Poniżej opisano scenariusze do wykonania. Wyniki zawiera sekcja [Wykonane próby](#wykonane-próby).
 
 ## Sposób wykonania
 
@@ -84,6 +84,11 @@ i modelu odczytane pliki oraz tokeny wejścia i wyjścia, jeśli host je podaje.
 Mała próbka daje materiał do poprawy, a nie dowód ogólnego wzrostu produktywności.
 
 ## Wykonane próby
+
+[Porównanie wersji językowych 0.5.1](pilot-pl-en-0.5.1.md) obejmuje trzy pary
+prób analizy, review i implementacji w językach polskim i angielskim.
+
+Kolejne raporty opisują próby z oryginalnymi polskimi instrukcjami.
 
 - [2026-12-15. Porównanie Astry, Sol i Terry](pilot-2026-12-15.md) obejmuje
   implementację, diagnozę, nową aplikację oraz ponowienie prób migracji.
