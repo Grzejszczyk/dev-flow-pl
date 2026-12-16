@@ -1,5 +1,5 @@
 ---
-name: aew-prepare-pr
+name: df-prepare-pr
 description: "Przygotuj zweryfikowaną zmianę do review, commit, push i PR zgodnie z uprawnieniami projektu; użyj przy finalizowaniu implementacji do przeglądu."
 ---
 

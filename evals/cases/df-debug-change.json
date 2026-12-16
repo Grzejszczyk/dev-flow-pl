@@ -1,5 +1,5 @@
 {
-  "skill": "aew-debug-change",
+  "skill": "df-debug-change",
   "triggers": {
     "positive": [
       "Ustal przyczynę błędu testów, na razie bez edycji.",

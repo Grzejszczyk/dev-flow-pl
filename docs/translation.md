@@ -2,7 +2,12 @@
 
 Wspólny standard rozwijamy w [wersji polskiej](https://github.com/Grzejszczyk/dev-flow-pl). Obie wersje mają tę samą funkcjonalność, układ plików i numer pakietu. Każde repozytorium działa samodzielnie i ma własną historię Git.
 
-## Punkt odniesienia
+W wersji `0.6.0` oba repozytoria używają marketplace `df` oraz nazw `df-*`. Punkty wyjścia do [migracji](migration-0.6.0.md) to commity `0.5.1` z `main` po scaleniu zmian przygotowujących publikację.
+
+- PL · `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152`
+- EN · `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2`
+
+## Punkt odniesienia dla prób 0.5.1
 
 | Element | Wartość |
 | --- | --- |

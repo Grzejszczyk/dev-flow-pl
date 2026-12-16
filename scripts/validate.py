@@ -16,7 +16,7 @@ EXCLUDED = {".git", ".local", ".venv", "__pycache__"}
 TEXT_SUFFIXES = {".md", ".py", ".yml", ".yaml", ".json"}
 LINK = re.compile(r"!?\[[^\]\n]+\]\(([^)\n]+)\)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
-NAME = re.compile(r"^aew-[a-z0-9]+(?:-[a-z0-9]+)*$")
+SKILL_NAME = re.compile(r"^df-[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def outside_code(text: str) -> str:
@@ -91,8 +91,8 @@ def skill_errors(folder: Path) -> list[str]:
             continue
         fields[key] = value.strip()
     name = fields.get("name", "")
-    if not NAME.fullmatch(name) or len(name) > 64 or name != folder.name:
-        errors.append(f"{folder.name}: name must match folder and use aew- prefix")
+    if not SKILL_NAME.fullmatch(name) or len(name) > 64 or name != folder.name:
+        errors.append(f"{folder.name}: name must match folder and use df- prefix")
     description = quoted_value(fields.get("description", ""), "description", errors)
     if len(description) > 1024:
         errors.append(f"{folder.name}: description exceeds 1024 characters")
@@ -173,16 +173,16 @@ def plugin_errors(root: Path) -> list[str]:
             errors.append(f"{entry}: unexpected component in skills-only portable package")
     claude = json_object(root / ".claude-plugin" / "marketplace.json", errors)
     plugins = claude.get("plugins")
-    if claude.get("name") != "aew" or not isinstance(plugins, list) or len(plugins) != 1:
-        errors.append("Claude marketplace: expected one plugin in aew")
+    if claude.get("name") != "df" or not isinstance(plugins, list) or len(plugins) != 1:
+        errors.append("Claude marketplace: expected one plugin in df")
     elif not isinstance(plugins[0], dict) or any(
         plugins[0].get(key) != expected
         for key, expected in (("name", name), ("version", version), ("source", "./"))
     ):
         errors.append("Claude marketplace: plugin identity, version or path mismatch")
     catalog = json_object(root / ".agents" / "plugins" / "marketplace.json", errors)
-    if catalog.get("name") != "aew":
-        errors.append("marketplace.json: expected marketplace aew")
+    if catalog.get("name") != "df":
+        errors.append("marketplace.json: expected marketplace df")
     entries = catalog.get("plugins", [])
     if not isinstance(entries, list) or len(entries) != 1 or not isinstance(entries[0], dict):
         errors.append("marketplace.json: expected one plugin entry")

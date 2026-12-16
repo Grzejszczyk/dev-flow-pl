@@ -32,7 +32,7 @@ class MirrorTests(unittest.TestCase):
 
     def test_match_case_id_and_fixture_even_if_counts_match(self):
         case = dict(id="export", fixture="entries", expected=["ok"], forbidden=[], evidence=[])
-        pack = dict(skill="aew-example", triggers={"positive": ["go"]}, cases=[case])
+        pack = dict(skill="df-example", triggers={"positive": ["go"]}, cases=[case])
         original = catalog(pack)
         for field in ("fixture", "id"):
             changed = dict(pack, cases=[dict(case, **{field: "different"})])

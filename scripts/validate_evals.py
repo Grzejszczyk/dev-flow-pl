@@ -8,6 +8,12 @@ import sys
 from pathlib import Path, PureWindowsPath
 
 
+if __package__:
+    from .validate import SKILL_NAME
+else:
+    from validate import SKILL_NAME
+
+
 def strings(value: object) -> bool:
     return isinstance(value, list) and bool(value) and all(
         isinstance(item, str) and bool(item.strip()) for item in value
@@ -40,7 +46,7 @@ def evaluation_errors(root: Path) -> list[str]:
         if set(pack) != {"skill", "triggers", "cases"}:
             errors.append(f"{label}: oczekiwane pola skill, triggers, cases")
         skill = pack.get("skill")
-        if not isinstance(skill, str) or not re.fullmatch(r"aew-[a-z0-9]+(?:-[a-z0-9]+)*", skill):
+        if not isinstance(skill, str) or not SKILL_NAME.fullmatch(skill):
             errors.append(f"{label}: niepoprawna nazwa skilla")
         elif path.stem != skill or not (root / "skills" / skill / "SKILL.md").is_file():
             errors.append(f"{label}: nieznany skill lub niezgodna nazwa pliku")

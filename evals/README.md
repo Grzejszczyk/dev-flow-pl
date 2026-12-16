@@ -6,7 +6,7 @@ z agentem uruchamia się na żądanie. Lokalny walidator sprawdza strukturę.
 
 ## Kontrakt
 
-Plik cases/aew-*.json zawiera skill, triggers i cases. triggers.positive to
+Plik cases/df-*.json zawiera skill, triggers i cases. triggers.positive to
 realistyczne polecenia wymagające skilla, negative to sąsiednie polecenia,
 które nie powinny go uruchomić. Sam katalog nie mierzy trafności wyboru.
 

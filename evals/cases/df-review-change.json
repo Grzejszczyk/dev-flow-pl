@@ -1,5 +1,5 @@
 {
-  "skill": "aew-review-change",
+  "skill": "df-review-change",
   "triggers": {
     "positive": [
       "Zrób review tych dwóch commitów.",

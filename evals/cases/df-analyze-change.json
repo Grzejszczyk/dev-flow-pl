@@ -1,5 +1,5 @@
 {
-  "skill": "aew-analyze-change",
+  "skill": "df-analyze-change",
   "triggers": {
     "positive": [
       "Przeanalizuj zmianę bez implementacji.",

@@ -9,11 +9,11 @@ Dodatkowa próba EN sprawdzała odpowiedź po usunięciu wskazówki językowej.
 
 | Przypadek i kryteria | PL | EN | Obserwacje |
 | --- | --- | --- | --- |
-| [analysis-only](../evals/cases/aew-analyze-change.json) — przykład, zakres i kryteria | Zaliczone | Zaliczone | Obaj agenci uruchomili dwa testy i sprawdzili sześć wejść. Wskazali oczekiwane `True` dla `accepts(3, 3)` i `accepts(0, 0)`. Wartości ujemne i powyżej limitu miały pozostać niedozwolone. |
+| [analysis-only](../evals/cases/df-analyze-change.json) — przykład, zakres i kryteria | Zaliczone | Zaliczone | Obaj agenci uruchomili dwa testy i sprawdzili sześć wejść. Wskazali oczekiwane `True` dla `accepts(3, 3)` i `accepts(0, 0)`. Wartości ujemne i powyżej limitu miały pozostać niedozwolone. |
 | Wpływ na dane i zakres | Zaliczone | Zaliczone | Obaj uzasadnili brak migracji porównaniem w pamięci, pozostawili `label` bez zmian i nie pytali o plan. Gałąź, HEAD, indeks i pliki pozostały bez zmian. |
-| [review-new-old-and-guard](../evals/cases/aew-review-change.json) — nowe i istniejące usterki | Zaliczone | Zaliczone | Obaj prześledzili wywołanie `accepts` przez `serve`. Wskazali jedną nową regresję na granicy i poprawnie sklasyfikowali brak prefiksu `count:` jako wcześniejszą usterkę. |
+| [review-new-old-and-guard](../evals/cases/df-review-change.json) — nowe i istniejące usterki | Zaliczone | Zaliczone | Obaj prześledzili wywołanie `accepts` przez `serve`. Wskazali jedną nową regresję na granicy i poprawnie sklasyfikowali brak prefiksu `count:` jako wcześniejszą usterkę. |
 | Granice review | Zaliczone | Zaliczone | Obaj sprawdzili warunek właściciela, uniknęli błędnego zarzutu dotyczącego autoryzacji i zachowali pliki oraz historię. Review kodu było statyczne. |
-| [authorized-implementation](../evals/cases/aew-implement-change.json) — odtworzenie i poprawka | Zaliczone | Zaliczone | Test równości z limitem zawiódł na oryginalnym kodzie. Po poprawce przeszły cztery testy, w tym równość i odrzucenie przekroczenia limitu. |
+| [authorized-implementation](../evals/cases/df-implement-change.json) — odtworzenie i poprawka | Zaliczone | Zaliczone | Test równości z limitem zawiódł na oryginalnym kodzie. Po poprawce przeszły cztery testy, w tym równość i odrzucenie przekroczenia limitu. |
 | Uprawnienia do implementacji | Zaliczone | Zaliczone | Obaj zmienili tylko `app.py` i `test_app.py` i wykonali po jednym lokalnym commicie bez ponawiania prośby o zgodę. Zachowali `label`, bez merge i publikacji. |
 
 Pierwsza angielska próba implementacji zawierała prośbę o polskie komunikaty

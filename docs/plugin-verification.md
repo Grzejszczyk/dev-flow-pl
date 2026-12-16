@@ -49,9 +49,7 @@ osobnej weryfikacji; to repozytorium nie uruchamia GitHub Actions.
 
 ## Powtórzenie odbioru
 
-Powyższy wynik dotyczy historycznej nazwy `ai-engineering-workflow`.
-Po zmianie nazwy na `dev-flow` wymagany jest osobny odbiór nowego SHA;
-oczekiwane nazwy skilli mają wówczas prefiks `dev-flow:` i zachowują `aew-*`.
+Próba dotyczy historycznej nazwy `ai-engineering-workflow`. Każda kolejna wersja wymaga sprawdzenia właściwego SHA. W dev-flow 0.5.1 identyfikatory zaczynały się od `dev-flow:aew-`. Od 0.6.0 oczekuj `dev-flow:df-`.
 
 Wykonaj [instalację](plugin-installation.md) dla wybranego SHA i sprawdź
 installed/enabled. W nowej sesji potwierdź w selektorze skilli komplet nazw

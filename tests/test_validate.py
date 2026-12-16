@@ -21,14 +21,14 @@ class ValidatorTests(unittest.TestCase):
         return path
 
     def make_skill(self):
-        folder = self.root / "skills" / "aew-example"
+        folder = self.root / "skills" / "df-example"
         self.write(
-            "skills/aew-example/SKILL.md",
-            '---\nname: aew-example\ndescription: "Review a supplied change."\n'
+            "skills/df-example/SKILL.md",
+            '---\nname: df-example\ndescription: "Review a supplied change."\n'
             '---\n# Example\nInspect the requested artifact and report evidence.\n',
         )
         self.write(
-            "skills/aew-example/agents/openai.yaml",
+            "skills/df-example/agents/openai.yaml",
             'interface:\n  display_name: "Example"\n'
             '  short_description: "Review changes with concrete evidence"\n',
         )
@@ -63,16 +63,25 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual([], skill_errors(folder))
         path = folder / "SKILL.md"
         path.write_text(path.read_text(encoding="utf-8").replace(
-            "name: aew-example", "name: aew-other"
+            "name: df-example", "name: df-other"
         ), encoding="utf-8")
         self.assertTrue(any("match folder" in error for error in skill_errors(folder)))
+
+    def test_legacy_skill_name_is_rejected_even_when_folder_matches(self):
+        folder = self.make_skill()
+        legacy = folder.rename(folder.with_name("aew-example"))
+        entry = legacy / "SKILL.md"
+        entry.write_text(entry.read_text(encoding="utf-8").replace(
+            "name: df-example", "name: aew-example"
+        ), encoding="utf-8")
+        self.assertTrue(any("df- prefix" in error for error in skill_errors(legacy)))
 
     def test_unfinished_skill_and_invalid_ui_metadata_are_rejected(self):
         folder = self.make_skill()
         path = folder / "SKILL.md"
         path.write_text(path.read_text(encoding="utf-8") + "[TODO: finish]\n", encoding="utf-8")
         self.write(
-            "skills/aew-example/agents/openai.yaml",
+            "skills/df-example/agents/openai.yaml",
             'interface:\n  display_name: "Example"\n  short_description: "short"\n',
         )
         errors = skill_errors(folder)
@@ -83,7 +92,7 @@ class ValidatorTests(unittest.TestCase):
         folder = self.make_skill()
         path = folder / "SKILL.md"
         path.write_text(path.read_text(encoding="utf-8").replace(
-            "name: aew-example\n", "name: aew-example\nname: aew-example\n"
+            "name: df-example\n", "name: df-example\nname: df-example\n"
         ), encoding="utf-8")
         self.assertTrue(any("duplicate frontmatter" in error for error in skill_errors(folder)))
 
@@ -112,11 +121,11 @@ class PluginValidatorTests(unittest.TestCase):
             "extensions": {"com.openai": {"interface": {"displayName": "Workflow"}}},
         }
         self.claude = {
-            "name": "aew",
+            "name": "df",
             "plugins": [{"name": "dev-flow", "source": "./", "version": "0.1.0"}],
         }
         self.catalog = {
-            "name": "aew",
+            "name": "df",
             "plugins": [{
                 "name": "dev-flow",
                 "source": {"source": "local", "path": "./"},
@@ -137,6 +146,14 @@ class PluginValidatorTests(unittest.TestCase):
     def test_root_package_and_catalog_match(self):
         self.save()
         self.assertEqual([], plugin_errors(self.root))
+
+    def test_each_marketplace_rejects_the_legacy_name(self):
+        for catalog in (self.catalog, self.claude):
+            with self.subTest(catalog=catalog):
+                catalog["name"] = "aew"
+                self.save()
+                self.assertTrue(any("marketplace" in e for e in plugin_errors(self.root)))
+                catalog["name"] = "df"
 
     def test_claude_package_must_match_root(self):
         for field, value in (("name", "other"), ("version", "1.0.0"), ("source", "../")):
@@ -191,11 +208,11 @@ class SkillBoundaryTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
-        self.folder = self.root / "skills/aew-example"
+        self.folder = self.root / "skills/df-example"
         (self.folder / "agents").mkdir(parents=True)
         self.entry = self.folder / "SKILL.md"
         self.entry.write_text(
-            '---\nname: aew-example\ndescription: "Analizuj zmianę."\n---\n# Skill\n',
+            '---\nname: df-example\ndescription: "Analizuj zmianę."\n---\n# Skill\n',
             encoding="utf-8",
         )
         (self.folder / "agents/openai.yaml").write_text(
