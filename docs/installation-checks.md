@@ -2,7 +2,24 @@
 
 ## Weryfikacja 0.6.0
 
-Sprawdź świeżą instalację i [migrację z 0.5.1](migration-0.6.0.md) dla obu języków w osobnych profilach Codex i Claude Code. Potwierdź wersję, osiem nazw `dev-flow:df-*` i zgodność plików skilli po odświeżeniu.
+16 grudnia 2026 r. na Windows sprawdziliśmy Codex CLI 0.178.0-alpha.5 i Claude Code 2.1.349. Użyliśmy ośmiu oddzielnych profili, po jednym dla każdej kombinacji języka, klienta i sposobu instalacji. Wersję 0.5.1 pobraliśmy z `main`, a 0.6.0 z GitHuba po pełnym SHA przed scaleniem.
+
+| Język | Wersja wyjściowa 0.5.1 | Testowana wersja 0.6.0 |
+| --- | --- | --- |
+| PL | `e6503b75b735a22c5ef9a77ad0d2ec8dfa6ad152` | `f615a09ac9accd606033621290cdd24581d0598d` |
+| EN | `b8caaf3e6e016e9c917a9b51ddc27fd81ce62ac2` | `ebb34cae1750131043cabded7263cc04dd2e6174` |
+
+| Próba | Codex PL | Codex EN | Claude Code PL | Claude Code EN |
+| --- | --- | --- | --- | --- |
+| Świeża instalacja `dev-flow@df` | 8/8 | 8/8 | 8/8 | 8/8 |
+| [Migracja z 0.5.1](migration-0.6.0.md) | 8/8 | 8/8 | 8/8 | 8/8 |
+| Powrót do `dev-flow@aew` po migracji | 8/8 | 8/8 | 8/8 | 8/8 |
+
+Liczby oznaczają skille wykryte pod oczekiwanymi nazwami. W nowym procesie Codex użyliśmy `skills/list` z `forceReload`. W Claude Code sprawdziliśmy `plugin list` i `plugin details dev-flow`. W każdym profilu potwierdziliśmy aktywną wersję, źródło i zgodność sum SHA-256 wszystkich 19 plików skilli po ujednoliceniu końców linii.
+
+Po odświeżeniu wszystkich ośmiu instalacji nadal widzieliśmy `0.6.0` i `dev-flow:df-*`. W profilach po migracji nie było aktywnego źródła `aew`. W tych czterech profilach przywróciliśmy później poprzedni SHA i ponownie potwierdziliśmy `0.5.1`, osiem nazw `dev-flow:aew-*` i wszystkie pliki.
+
+Porównanie z wersją wyjściową wykazało zmianę identyfikatorów przy zachowaniu treści procedur i 30 przypadków. Test instalacji nie mierzy wyboru skilla przez model. Po scaleniu sprawdź osobno wynikowe SHA z `main`.
 
 ## Wyniki historyczne dla 0.5.1
 
