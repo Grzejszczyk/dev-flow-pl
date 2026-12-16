@@ -1,7 +1,8 @@
 ## Problem i rezultat
 
 Co zmiana rozwiązuje i jakie zachowanie lub procedurę wprowadza?
-Wskaż źródło wymagań. Dla zmiany instrukcji opisz wpływ na decyzje agenta.
+Wskaż źródło wymagań. Przy aktualizacji tłumaczenia podaj polską wersję i pełny SHA.
+Opisz wpływ zmiany instrukcji na decyzje agenta.
 
 ## Weryfikacja
 

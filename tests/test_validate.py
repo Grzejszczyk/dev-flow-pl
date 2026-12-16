@@ -111,6 +111,10 @@ class PluginValidatorTests(unittest.TestCase):
             "author": {"name": "Publisher"},
             "extensions": {"com.openai": {"interface": {"displayName": "Workflow"}}},
         }
+        self.claude = {
+            "name": "aew",
+            "plugins": [{"name": "dev-flow", "source": "./", "version": "0.1.0"}],
+        }
         self.catalog = {
             "name": "aew",
             "plugins": [{
@@ -122,6 +126,9 @@ class PluginValidatorTests(unittest.TestCase):
         }
 
     def save(self):
+        claude = self.root / ".claude-plugin/marketplace.json"
+        claude.parent.mkdir(parents=True, exist_ok=True)
+        claude.write_text(json.dumps(self.claude) + "\n", encoding="utf-8")
         catalog = self.root / ".agents" / "plugins" / "marketplace.json"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(json.dumps(self.catalog) + "\n", encoding="utf-8")
@@ -130,6 +137,23 @@ class PluginValidatorTests(unittest.TestCase):
     def test_root_package_and_catalog_match(self):
         self.save()
         self.assertEqual([], plugin_errors(self.root))
+
+    def test_claude_package_must_match_root(self):
+        for field, value in (("name", "other"), ("version", "1.0.0"), ("source", "../")):
+            with self.subTest(field=field):
+                entry = self.claude["plugins"][0]
+                original = entry[field]
+                entry[field] = value
+                self.save()
+                self.assertTrue(any("Claude marketplace" in e for e in plugin_errors(self.root)))
+                entry[field] = original
+
+    def test_missing_or_malformed_claude_plugin_is_rejected(self):
+        for plugins in (None, [], [None], [{}], [{}, {}]):
+            with self.subTest(plugins=plugins):
+                self.claude["plugins"] = plugins
+                self.save()
+                self.assertTrue(any("Claude marketplace" in e for e in plugin_errors(self.root)))
 
     def test_mismatched_plugin_identity_is_rejected(self):
         self.catalog["plugins"][0]["name"] = "other-plugin"

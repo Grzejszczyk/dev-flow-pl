@@ -1,7 +1,7 @@
 """Validate this repository's small document and skill format (Python 3.11+).
 
 Only the documented two-field frontmatter and quoted UI metadata are supported.
-This is not a general YAML parser or an agent behavior evaluation.
+This validator checks a limited YAML subset and skips agent behavior evaluation.
 """
 
 from __future__ import annotations
@@ -171,6 +171,15 @@ def plugin_errors(root: Path) -> list[str]:
     for entry in ("mcp.json", ".mcp.json", ".app.json", "hooks", ".codex-plugin"):
         if (root / entry).exists():
             errors.append(f"{entry}: unexpected component in skills-only portable package")
+    claude = json_object(root / ".claude-plugin" / "marketplace.json", errors)
+    plugins = claude.get("plugins")
+    if claude.get("name") != "aew" or not isinstance(plugins, list) or len(plugins) != 1:
+        errors.append("Claude marketplace: expected one plugin in aew")
+    elif not isinstance(plugins[0], dict) or any(
+        plugins[0].get(key) != expected
+        for key, expected in (("name", name), ("version", version), ("source", "./"))
+    ):
+        errors.append("Claude marketplace: plugin identity, version or path mismatch")
     catalog = json_object(root / ".agents" / "plugins" / "marketplace.json", errors)
     if catalog.get("name") != "aew":
         errors.append("marketplace.json: expected marketplace aew")
@@ -246,7 +255,7 @@ def main() -> int:
         return 1
     print(f"Validated {markdown_count} Markdown files and {skill_count} skills.")
     print("Validated root plugin manifest and local marketplace catalog.")
-    print("Scope: local file links, constrained metadata and package contracts; no agent runs.")
+    print("Checked local links, metadata and package contracts. No agent was run.")
     return 0
 
 
