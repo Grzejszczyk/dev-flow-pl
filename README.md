@@ -1,5 +1,7 @@
 # <img src="assets/mark.svg" width="38" height="38" alt=""> dev-flow
 
+**[🇵🇱 Polski](https://github.com/Grzejszczyk/dev-flow-pl#readme)** · [🇬🇧 English](https://github.com/Grzejszczyk/dev-flow-en#readme)
+
 **Od pomysłu do sprawdzonego PR.** Osiem skilli dla Codex i Claude Code pomaga ustalić zakres zmiany, napisać kod i sprawdzić wynik przed scaleniem.
 
 [Pilotaż · 0.6.0](CHANGELOG.md) · [Przykład CSV](examples/csv-export/) · [Wyniki prób](docs/pilot.md#wykonane-próby) · [MIT](LICENSE)
@@ -33,7 +35,7 @@ Sprawdź, czy `"B,2"` pozostaje jednym polem i czy przechodzą trzy testy. [Przy
 
 Wybierz jeden z klientów. Do instalacji z GitHuba potrzebujesz Gita i dostępu do repozytorium. Obie wersje językowe używają `dev-flow@df`. Jeśli masz już źródło `df`, sprawdź jego adres przed instalacją. Dla każdej wersji użyj osobnego profilu.
 
-Masz już `dev-flow@aew`? Zacznij od [migracji do 0.6.0](docs/migration-0.6.0.md). Polecenia z `main` dotyczą gałęzi zawierającej 0.6.0. Przed scaleniem użyj pełnego SHA z PR-u zgodnie z instrukcją dla swojego klienta.
+Masz już `dev-flow@aew`? Najpierw [przejdź na dev-flow@df](docs/migration-0.6.0.md).
 
 **Codex CLI** · [Instalacja, aktualizacja i PowerShell](docs/plugin-installation.md)
 
