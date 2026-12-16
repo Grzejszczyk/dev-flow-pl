@@ -24,6 +24,12 @@ class MirrorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             markdown(pl, "en")
 
+    def test_wrong_edition_in_install_command(self):
+        command = "codex plugin marketplace add Grzejszczyk/dev-flow-en --ref main"
+        self.assertEqual(markdown(command, "en"), markdown(command.replace("-en", "-pl"), "pl"))
+        with self.assertRaises(ValueError):
+            markdown(command, "pl")
+
     def test_match_case_id_and_fixture_even_if_counts_match(self):
         case = dict(id="export", fixture="entries", expected=["ok"], forbidden=[], evidence=[])
         pack = dict(skill="aew-example", triggers={"positive": ["go"]}, cases=[case])

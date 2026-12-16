@@ -36,7 +36,7 @@ claude plugin update dev-flow@aew
 
 ## Reguły projektu
 
-[Katalog Claude](../.claude-plugin/marketplace.json) wskazuje katalog główny. Oba klienty czytają te same pliki `skills/`. Utrzymuj reguły projektu w jego `AGENTS.md`. Aby wczytać je w Claude Code, dopisz import do sąsiedniego `CLAUDE.md`, zachowując istniejące instrukcje.
+[Katalog Claude](../.claude-plugin/marketplace.json) wskazuje katalog główny. Codex i Claude Code czytają te same pliki z katalogu `skills/`. Utrzymuj reguły projektu w jego `AGENTS.md`. Aby wczytać je w Claude Code, dopisz import do sąsiedniego `CLAUDE.md`, zachowując istniejące instrukcje.
 
 ```text
 @AGENTS.md

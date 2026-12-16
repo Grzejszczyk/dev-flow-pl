@@ -25,6 +25,9 @@ def inventory(root):
 
 
 def markdown(text, language=None):
+    sources = re.findall(r"(?:marketplace add|--marketplace) Grzejszczyk/dev-flow-(\w+)", text)
+    if language and any(src != language for src in sources):
+        raise ValueError(f"installation command targets the wrong edition ({language} expected)")
     body = outside_code(text)
     headings = re.findall(r"^(#{1,6})\s+(.+)$", text, re.MULTILINE)
     links = []
@@ -37,7 +40,7 @@ def markdown(text, language=None):
             path = re.sub(r"/dev-flow-(en|pl)/", "/dev-flow-*/", path)
         links.append((link.netloc, path, link.query, bool(link.fragment)))
     steps = re.findall(r"^(\d+)\. ", body, re.MULTILINE)
-    return [level for level, _ in headings], Counter(links), steps
+    return [level for level, _ in headings], Counter(links), steps, len(sources)
 
 
 def catalog(pack):
@@ -65,7 +68,10 @@ def manifest(data, language):
     return data
 
 
-def comparison_key(path, name, language):
+def comparison_key(root, name, language):
+    path = root / name
+    if path.is_symlink() or not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("unexpected link outside the checkout")
     if name.endswith(".md"):
         return markdown(path.read_text(encoding="utf-8"), language)
     if name.startswith("evals/cases/") and name.endswith(".json"):
@@ -113,8 +119,8 @@ def compare(pl, en):
         errors.append(f"{name}: missing in {'EN' if name in left else 'PL'}")
     for name in sorted(left & right):
         try:
-            a = comparison_key(pl / name, name, "pl")
-            b = comparison_key(en / name, name, "en")
+            a = comparison_key(pl, name, "pl")
+            b = comparison_key(en, name, "en")
             if a != b:
                 errors.append(f"{name}: editions differ")
         except (OSError, KeyError, TypeError, ValueError, SyntaxError, AttributeError) as exc:

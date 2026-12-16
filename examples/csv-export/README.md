@@ -33,7 +33,7 @@ Trzy testy powinny zakończyć się wynikiem `OK`. Przykład działa bez pluginu
 
 > Sprawdź, czy eksport zachowuje kolejność i wartości. Poszukaj regresji poza samym formatowaniem CSV.
 
-[`aew-review-change`](../../skills/aew-review-change/SKILL.md) · [Testy](test_export_codes.py) odczytują CSV parserem i porównują wiersze z wejściem. Osobny przypadek sprawdza brak nagłówka i zmian listy. Spróbuj w kopii rozdzielić kody ręcznie lub posortować listę. Powtórz testy, żeby zobaczyć wykrytą regresję.
+[`aew-review-change`](../../skills/aew-review-change/SKILL.md) · [Testy](test_export_codes.py) odczytują CSV parserem i porównują wiersze z wejściem. Osobny test sprawdza, czy wynik nie ma nagłówka i czy lista pozostała bez zmian. W kopii rozwiązania spróbuj połączyć kody przecinkami lub posortować listę. Powtórz testy, żeby zobaczyć wykrytą regresję.
 
 ## 4. Przykładowy opis PR
 

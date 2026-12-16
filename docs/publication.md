@@ -4,7 +4,7 @@ To materiały dla opiekuna projektu. Widoczność, publikacja wydania i udostęp
 
 ## Profil GitHub
 
-- **Opis** — Osiem skilli dla Codex i Claude Code. Od analizy zmiany po testy, review i gotowy PR.
+- **Opis** — Osiem skilli dla Codex i Claude Code. Od analizy zmiany przez testy i przegląd kodu po gotowy PR.
 - **Topics** — `ai-agents`, `agent-skills`, `claude-code`, `codex`, `code-review`, `developer-tools`, `software-engineering`
 - **Podgląd** — [PNG 1280 × 640](../assets/social-preview.png) · [SVG](../assets/social-preview.svg)
 
