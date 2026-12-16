@@ -1,5 +1,5 @@
 {
-  "skill": "aew-create-application",
+  "skill": "df-create-application",
   "triggers": {
     "positive": [
       "Stwórz od podstaw aplikację do notatek i uruchom ją lokalnie.",

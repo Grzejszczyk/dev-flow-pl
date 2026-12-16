@@ -1,5 +1,5 @@
 {
-  "name": "aew",
+  "name": "df",
   "description": "Polskie instrukcje współpracy z agentami przy tworzeniu oprogramowania.",
   "owner": {
     "name": "Łukasz Grzejszczyk"
@@ -8,7 +8,7 @@
     {
       "name": "dev-flow",
       "source": "./",
-      "version": "0.5.1",
+      "version": "0.6.0",
       "description": "Wspólne procedury tworzenia aplikacji i pracy nad zmianami oprogramowania."
     }
   ]

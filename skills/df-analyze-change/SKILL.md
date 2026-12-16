@@ -1,5 +1,5 @@
 ---
-name: aew-analyze-change
+name: df-analyze-change
 description: "Przeanalizuj planowaną zmianę oprogramowania przed implementacją: zakres, przykłady zachowania, kryteria akceptacji, wpływ na dane i istotne decyzje."
 ---
 

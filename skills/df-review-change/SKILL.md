@@ -1,5 +1,5 @@
 ---
-name: aew-review-change
+name: df-review-change
 description: "Przeprowadź review wskazanego PR, zakresu commitów lub diffu względem wymagań; raportuj udokumentowane usterki i ograniczenia bez edycji kodu."
 ---
 

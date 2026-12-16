@@ -1,5 +1,5 @@
 {
-  "skill": "aew-prepare-pr",
+  "skill": "df-prepare-pr",
   "triggers": {
     "positive": [
       "Przygotuj sprawdzoną zmianę do PR.",

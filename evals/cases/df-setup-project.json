@@ -1,5 +1,5 @@
 {
-  "skill": "aew-setup-project",
+  "skill": "df-setup-project",
   "triggers": {
     "positive": [
       "Przeanalizuj adaptację dev-flow w tym projekcie.",

@@ -1,5 +1,5 @@
 ---
-name: aew-plan-change
+name: df-plan-change
 description: "Przygotuj plan implementacji na podstawie rozmowy, analizy i uzgodnionych wymagań. Użyj, gdy użytkownik prosi o plan lub przyjmuje propozycję planowania."
 ---
 

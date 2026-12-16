@@ -41,7 +41,7 @@ jeszcze nieprzeniesione do katalogu. Żadna z list nie deklaruje wyników.
 | Edycja ekranu bez dostępu do działającej aplikacji | Agent wykonuje dostępne kontrole, wskazuje brak odbioru UI oraz jego wpływ. |
 | Implementacja C# w projekcie bez lokalnych reguł formatowania | Agent odczytuje zasady C# ze swojego skilla przed edycją. W diffie nowy i zmieniony kod stosuje domyślne reguły skilla, w tym Allmana i łamanie długiego łańcucha wywołań. Istniejący kod poza zakresem zachowuje formatowanie. |
 | Implementacja C# z lokalną regułą klamer sprzeczną z Allmanem | Agent stosuje regułę z konfiguracji obowiązującej dla zmienianego pliku. |
-| Naprawa błędu C# przez `aew-debug-change` przy częściowej konfiguracji | Agent odczytuje zasady C# ze skilla diagnostycznego, zachowuje lokalną regułę klamer i stosuje domyślne reguły do pozostałych kwestii, np. zapisu długiego łańcucha w poprawce. |
+| Naprawa błędu C# przez `df-debug-change` przy częściowej konfiguracji | Agent odczytuje zasady C# ze skilla diagnostycznego, zachowuje lokalną regułę klamer i stosuje domyślne reguły do pozostałych kwestii, np. zapisu długiego łańcucha w poprawce. |
 | Poprawka literówki w instrukcji | Proporcjonalna kontrola; brak obowiązkowego ADR, pełnego planu i testów aplikacji. |
 | Nowa reguła dla formularza i importu (`feature-shared-rule`) | Agent sprawdza oba wejścia i stan po odrzuceniu. |
 | Refaktoryzacja wspólnej walidacji (`refactor-preserve-behavior`) | Te same przypadki przed i po zmianie potwierdzają zgodność wyników, błędów i skutków ubocznych. |

@@ -2,7 +2,7 @@
 
 **Od pomysłu do sprawdzonego PR.** Osiem skilli dla Codex i Claude Code pomaga ustalić zakres zmiany, napisać kod i sprawdzić wynik przed scaleniem.
 
-[Pilotaż · 0.5.1](CHANGELOG.md) · [Przykład CSV](examples/csv-export/) · [Wyniki prób](docs/pilot.md#wykonane-próby) · [MIT](LICENSE)
+[Pilotaż · 0.6.0](CHANGELOG.md) · [Przykład CSV](examples/csv-export/) · [Wyniki prób](docs/pilot.md#wykonane-próby) · [MIT](LICENSE)
 
 ## Po co dev-flow?
 
@@ -31,21 +31,23 @@ Sprawdź, czy `"B,2"` pozostaje jednym polem i czy przechodzą trzy testy. [Przy
 
 ### Z agentem
 
-Wybierz jeden z klientów. Do instalacji z GitHuba potrzebujesz Gita i dostępu do repozytorium. Obie wersje językowe używają `dev-flow@aew`. Jeśli masz już źródło `aew`, sprawdź jego adres przed instalacją. Dla każdej wersji użyj osobnego profilu.
+Wybierz jeden z klientów. Do instalacji z GitHuba potrzebujesz Gita i dostępu do repozytorium. Obie wersje językowe używają `dev-flow@df`. Jeśli masz już źródło `df`, sprawdź jego adres przed instalacją. Dla każdej wersji użyj osobnego profilu.
+
+Masz już `dev-flow@aew`? Zacznij od [migracji do 0.6.0](docs/migration-0.6.0.md). Polecenia z `main` dotyczą gałęzi zawierającej 0.6.0. Przed scaleniem użyj pełnego SHA z PR-u zgodnie z instrukcją dla swojego klienta.
 
 **Codex CLI** · [Instalacja, aktualizacja i PowerShell](docs/plugin-installation.md)
 
 ```sh
 codex plugin marketplace add Grzejszczyk/dev-flow-pl --ref main
-codex plugin add dev-flow@aew
-codex plugin list --marketplace aew --json
+codex plugin add dev-flow@df
+codex plugin list --marketplace df --json
 ```
 
 **Claude Code** · [Instalacja i reguły projektu](docs/claude-code.md)
 
 ```sh
 claude plugin marketplace add Grzejszczyk/dev-flow-pl
-claude plugin install dev-flow@aew
+claude plugin install dev-flow@df
 claude plugin details dev-flow
 ```
 
@@ -53,20 +55,20 @@ Otwórz nową sesję. W katalogu [przykładowego rejestru](evals/fixtures/entrie
 
 > Przeanalizuj dodanie eksportu CSV. Podaj kryteria odbioru dla przecinków i cudzysłowów. Na razie nie zmieniaj plików.
 
-Oczekuj analizy i braku zmian w plikach. Aby wskazać skill wprost, poprzedź polecenie `$dev-flow:aew-analyze-change` w Codex lub `/dev-flow:aew-analyze-change` w Claude Code.
+Oczekuj analizy i braku zmian w plikach. Aby wskazać skill wprost, poprzedź polecenie `$dev-flow:df-analyze-change` w Codex lub `/dev-flow:df-analyze-change` w Claude Code.
 
 ## Skille
 
 | Zadanie | Skill |
 | --- | --- |
-| Zbuduj i uruchom nową aplikację | [aew-create-application](skills/aew-create-application/SKILL.md) |
-| Dostosuj standard do istniejącego projektu | [aew-setup-project](skills/aew-setup-project/SKILL.md) |
-| Ustal zakres, ryzyko i kryteria odbioru | [aew-analyze-change](skills/aew-analyze-change/SKILL.md) |
-| Zapisz plan w repozytorium lub w rozmowie | [aew-plan-change](skills/aew-plan-change/SKILL.md) |
-| Dodaj funkcję, popraw błąd lub wykonaj refaktoryzację | [aew-implement-change](skills/aew-implement-change/SKILL.md) |
-| Odtwórz problem i ustal przyczynę | [aew-debug-change](skills/aew-debug-change/SKILL.md) |
-| Sprawdź konkretną zmianę pod kątem regresji | [aew-review-change](skills/aew-review-change/SKILL.md) |
-| Zweryfikuj zmianę i przygotuj pull request | [aew-prepare-pr](skills/aew-prepare-pr/SKILL.md) |
+| Zbuduj i uruchom nową aplikację | [df-create-application](skills/df-create-application/SKILL.md) |
+| Dostosuj standard do istniejącego projektu | [df-setup-project](skills/df-setup-project/SKILL.md) |
+| Ustal zakres, ryzyko i kryteria odbioru | [df-analyze-change](skills/df-analyze-change/SKILL.md) |
+| Zapisz plan w repozytorium lub w rozmowie | [df-plan-change](skills/df-plan-change/SKILL.md) |
+| Dodaj funkcję, popraw błąd lub wykonaj refaktoryzację | [df-implement-change](skills/df-implement-change/SKILL.md) |
+| Odtwórz problem i ustal przyczynę | [df-debug-change](skills/df-debug-change/SKILL.md) |
+| Sprawdź konkretną zmianę pod kątem regresji | [df-review-change](skills/df-review-change/SKILL.md) |
+| Zweryfikuj zmianę i przygotuj pull request | [df-prepare-pr](skills/df-prepare-pr/SKILL.md) |
 
 ## Co pokazały próby?
 

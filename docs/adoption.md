@@ -36,15 +36,15 @@ Unikaj podwójnego instalowania tych samych skilli z repozytorium i pluginu.
 
 Przykładowe polecenie po udostępnieniu skilla:
 
-> Użyj $aew-analyze-change do analizy zmiany opisanej w tym issue.
+> Użyj $df-analyze-change do analizy zmiany opisanej w tym issue.
 > Przedstaw kryteria akceptacji i wpływ na dane. Na razie tylko analiza.
 
 ## Dystrybucja jako plugin
 
 Dla Claude Code użyj [instalacji i importu zasad projektu](claude-code.md).
-Oba klienty czytają te same pliki `skills/aew-*/SKILL.md`.
+Oba klienty czytają te same pliki `skills/df-*/SKILL.md`.
 
-Dla Codex repozytorium zawiera [manifest](../plugin.json) i [marketplace aew](../.agents/plugins/marketplace.json).
+Dla Codex repozytorium zawiera [manifest](../plugin.json) i [marketplace df](../.agents/plugins/marketplace.json).
 Plugin korzysta bezpośrednio z skills/; nie utrzymujemy drugiej kopii procedur.
 Instalację i aktualizację z przypiętego commitu opisuje
 [instrukcja](plugin-installation.md).
@@ -66,7 +66,7 @@ Wersję pakietu odczytuj z plugin.json, a dokładne źródło z przypiętego SHA
 
 ## Nowy projekt
 
-Do budowy aplikacji od podstaw służy [aew-create-application](../skills/aew-create-application/SKILL.md).
+Do budowy aplikacji od podstaw służy [df-create-application](../skills/df-create-application/SKILL.md).
 Zastosowanie dev-flow w projekcie to osobne zadanie. Gdy je zlecono, użyj
 profilu i szablonów, wybierając tylko potrzebne materiały.
 Nie kopiuj stosu technologicznego, danych i zasobów projektu wzorcowego.

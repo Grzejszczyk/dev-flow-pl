@@ -1,5 +1,5 @@
 ---
-name: aew-implement-change
+name: df-implement-change
 description: "Zaimplementuj funkcję, popraw błąd, zrefaktoryzuj kod lub zmień dokumentację w uzgodnionym zakresie. Dobierz testy i wykonaj self-review."
 ---
 

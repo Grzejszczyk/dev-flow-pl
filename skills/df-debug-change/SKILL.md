@@ -1,5 +1,5 @@
 ---
-name: aew-debug-change
+name: df-debug-change
 description: "Zdiagnozuj błąd aplikacji, testów lub buildu: odtwórz objawy, zawęź przyczynę i sprawdź hipotezę; użyj przy awarii lub nieoczekiwanym zachowaniu. Naprawę wykonaj tylko w zleconym zakresie."
 ---
 

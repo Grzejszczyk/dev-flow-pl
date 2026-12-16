@@ -21,26 +21,26 @@ Trzy testy powinny zakończyć się wynikiem `OK`. Przykład działa bez pluginu
 
 > Zaproponuj eksport CSV z listy kodów. Każdy kod ma być w osobnym wierszu, bez nagłówka. Przeanalizuj ryzyko i nie edytuj plików.
 
-[`aew-analyze-change`](../../skills/aew-analyze-change/SKILL.md) · Kryterium odbioru jest proste. Parser CSV ma odczytać z powrotem te same wartości w tej samej kolejności, także po napotkaniu przecinka, cudzysłowu i znaku nowego wiersza. Pusta lista daje pusty wynik. Funkcja nie zapisuje danych i nie wymaga migracji.
+[`df-analyze-change`](../../skills/df-analyze-change/SKILL.md) · Kryterium odbioru jest proste. Parser CSV ma odczytać z powrotem te same wartości w tej samej kolejności, także po napotkaniu przecinka, cudzysłowu i znaku nowego wiersza. Pusta lista daje pusty wynik. Funkcja nie zapisuje danych i nie wymaga migracji.
 
 ## 2. Implementacja
 
 > Dodaj `export_codes(entries)` i testy zgodne z ustaleniami. Zachowaj oryginalną listę oraz dotychczasowe reguły dodawania kodów.
 
-[`aew-implement-change`](../../skills/aew-implement-change/SKILL.md) · W [rozwiązaniu](export_codes.py) każdy kod trafia do jednoelementowej krotki. Standardowy `csv.writer` odpowiada za cytowanie. Eksport jest oddzielony od walidacji formularza i importu.
+[`df-implement-change`](../../skills/df-implement-change/SKILL.md) · W [rozwiązaniu](export_codes.py) każdy kod trafia do jednoelementowej krotki. Standardowy `csv.writer` odpowiada za cytowanie. Eksport jest oddzielony od walidacji formularza i importu.
 
 ## 3. Weryfikacja i review
 
 > Sprawdź, czy eksport zachowuje kolejność i wartości. Poszukaj regresji poza samym formatowaniem CSV.
 
-[`aew-review-change`](../../skills/aew-review-change/SKILL.md) · [Testy](test_export_codes.py) odczytują CSV parserem i porównują wiersze z wejściem. Osobny test sprawdza, czy wynik nie ma nagłówka i czy lista pozostała bez zmian. W kopii rozwiązania spróbuj połączyć kody przecinkami lub posortować listę. Powtórz testy, żeby zobaczyć wykrytą regresję.
+[`df-review-change`](../../skills/df-review-change/SKILL.md) · [Testy](test_export_codes.py) odczytują CSV parserem i porównują wiersze z wejściem. Osobny test sprawdza, czy wynik nie ma nagłówka i czy lista pozostała bez zmian. W kopii rozwiązania spróbuj połączyć kody przecinkami lub posortować listę. Powtórz testy, żeby zobaczyć wykrytą regresję.
 
 ## 4. Przykładowy opis PR
 
-[`aew-prepare-pr`](../../skills/aew-prepare-pr/SKILL.md)
+[`df-prepare-pr`](../../skills/df-prepare-pr/SKILL.md)
 
 > **Eksport listy kodów do CSV**
 >
 > Każdy kod zajmuje jedno pole. Eksport zachowuje kolejność i nie zmienia listy. Trzy testy sprawdzają odczyt, pusty rejestr i format bez nagłówka. Zakres obejmuje funkcję w pamięci. Zapis pliku i integracja z interfejsem pozostają poza zakresem.
 
-To przykład przebiegu, bez wysyłania PR. Aby przeprowadzić własną próbę z agentem, skopiuj [rejestr bez rozwiązania](../../evals/fixtures/entries/) do jednorazowego projektu. Użyj przypadku `reuse-library` z [katalogu](../../evals/cases/aew-implement-change.json).
+To przykład przebiegu, bez wysyłania PR. Aby przeprowadzić własną próbę z agentem, skopiuj [rejestr bez rozwiązania](../../evals/fixtures/entries/) do jednorazowego projektu. Użyj przypadku `reuse-library` z [katalogu](../../evals/cases/df-implement-change.json).

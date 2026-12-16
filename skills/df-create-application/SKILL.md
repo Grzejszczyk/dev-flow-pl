@@ -1,5 +1,5 @@
 ---
-name: aew-create-application
+name: df-create-application
 description: "Zbuduj i uruchom nową aplikację od podstaw lub z istniejącego szkieletu, także w większym repozytorium. Użyj przy zleceniu stworzenia aplikacji. Pomiń przy samej analizie, konfiguracji dev-flow lub dodawaniu funkcji do istniejącej aplikacji."
 ---
 

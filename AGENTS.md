@@ -53,7 +53,7 @@ przed przygotowaniem PR i podawaj ich wyniki.
 - Zmieniaj najmniejszy potrzebny zestaw zasad. Sprawdzaj sprzeczności,
   zbędne zgody i rozszerzenie zakresu, także przy edycji samych instrukcji.
 - Nowy skill: wyraźny cel, warunki uruchomienia, wejście, wynik i ograniczenia.
-  Nazwę folderu i frontmatter poprzedzaj aew-.
+  Nazwę folderu i frontmatter poprzedzaj df-.
 - Frontmatter skilli utrzymuj w obsługiwanym przez walidator formacie:
   name jako zwykły identyfikator i description jako jednowierszowy string JSON.
 - Uruchom python scripts/validate.py, python scripts/validate_evals.py,
